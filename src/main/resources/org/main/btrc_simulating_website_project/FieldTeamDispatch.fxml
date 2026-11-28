@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.shape.Line?>
+
+<AnchorPane prefHeight="767.0" prefWidth="700.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.main.btrc_simulating_website_project.FieldTeamDispatchController">
+   <children>
+      <Label layoutX="20.0" layoutY="20.0" text="User-6 Goal-2: Field Team Dispatch Management" />
+      <Label layoutX="20.0" layoutY="50.0" text="Deployment Table:" />
+      <TableView fx:id="deploymentTableTableView" layoutX="20.0" layoutY="75.0" prefHeight="110.0" prefWidth="640.0">
+        <columns>
+          <TableColumn fx:id="deploymentIdTableColumn" prefWidth="106.0" text="Deployment ID" />
+          <TableColumn fx:id="triggerTableColumn" prefWidth="106.0" text="Trigger" />
+          <TableColumn fx:id="locationTableColumn" prefWidth="106.0" text="Location" />
+          <TableColumn fx:id="fieldTeamTableColumn" prefWidth="106.0" text="Field Team" />
+          <TableColumn fx:id="scheduledWindowTableColumn" prefWidth="106.0" text="Scheduled Window" />
+          <TableColumn fx:id="statusTableColumn" prefWidth="106.0" text="Status" />
+        </columns>
+      </TableView>
+      <Button layoutX="20.0" layoutY="200.0" mnemonicParsing="false" onAction="#newDeploymentButtonOnAction" prefHeight="25.0" prefWidth="136.0" text="New Deployment" />
+      <Button layoutX="171.0" layoutY="200.0" mnemonicParsing="false" onAction="#updateStatusButtonOnAction" prefHeight="25.0" prefWidth="128.0" text="Update Status" />
+      <Line endX="640.0" layoutX="20.0" layoutY="253.0" />
+      <Label layoutX="20.0" layoutY="269.0" text="Trigger Type:" />
+      <ComboBox fx:id="triggerTypeComboBox" layoutX="180.0" layoutY="265.0" prefWidth="150.0" />
+      <Label layoutX="350.0" layoutY="269.0" text="Linked Reference ID:" />
+      <TextField fx:id="linkedReferenceIdTextField" layoutX="510.0" layoutY="265.0" prefWidth="150.0" />
+      <Label layoutX="20.0" layoutY="305.0" text="Task Type:" />
+      <ComboBox fx:id="taskTypeComboBox" layoutX="180.0" layoutY="301.0" prefWidth="150.0" />
+      <Label layoutX="350.0" layoutY="305.0" text="Priority:" />
+      <ComboBox fx:id="priorityComboBox" layoutX="510.0" layoutY="301.0" prefWidth="150.0" />
+      <Label layoutX="20.0" layoutY="341.0" text="Division:" />
+      <ComboBox fx:id="divisionComboBox" layoutX="180.0" layoutY="337.0" prefWidth="150.0" />
+      <Label layoutX="350.0" layoutY="341.0" text="District:" />
+      <ComboBox fx:id="districtComboBox" layoutX="510.0" layoutY="337.0" prefWidth="150.0" />
+      <Label layoutX="20.0" layoutY="377.0" text="Upazila:" />
+      <ComboBox fx:id="upazilaComboBox" layoutX="180.0" layoutY="373.0" prefWidth="150.0" />
+      <Label layoutX="350.0" layoutY="377.0" text="Field Team:" />
+      <ComboBox fx:id="fieldTeamComboBox" layoutX="510.0" layoutY="373.0" prefWidth="150.0" />
+      <Label layoutX="20.0" layoutY="413.0" text="Equipment:" />
+      <ComboBox fx:id="equipmentComboBox" layoutX="180.0" layoutY="409.0" prefWidth="150.0" />
+      <Label layoutX="350.0" layoutY="413.0" text="Scheduled Start:" />
+      <DatePicker fx:id="scheduledStartDatePicker" layoutX="510.0" layoutY="409.0" prefWidth="150.0" />
+      <Label layoutX="20.0" layoutY="449.0" text="Scheduled End:" />
+      <DatePicker fx:id="scheduledEndDatePicker" layoutX="180.0" layoutY="445.0" prefWidth="150.0" />
+      <Label layoutX="20.0" layoutY="485.0" text="Instructions:" />
+      <TextArea fx:id="instructionsTextArea" layoutX="180.0" layoutY="481.0" prefHeight="50.0" prefWidth="480.0" />
+      <Button layoutX="20.0" layoutY="546.0" mnemonicParsing="false" onAction="#cancelButtonOnAction" prefHeight="25.0" prefWidth="110.0" text="Cancel" />
+      <Button layoutX="145.0" layoutY="546.0" mnemonicParsing="false" onAction="#submitDeploymentButtonOnAction" prefHeight="25.0" prefWidth="160.0" text="Submit Deployment" />
+      <Line endX="640.0" layoutX="20.0" layoutY="599.0" />
+      <Label layoutX="20.0" layoutY="615.0" text="New Status:" />
+      <ComboBox fx:id="newStatusComboBox" layoutX="180.0" layoutY="611.0" prefWidth="150.0" />
+      <Label layoutX="350.0" layoutY="615.0" text="Completion Date:" />
+      <DatePicker fx:id="completionDateDatePicker" layoutX="510.0" layoutY="611.0" prefWidth="150.0" />
+      <Label layoutX="20.0" layoutY="651.0" text="Outcome Summary:" />
+      <TextArea fx:id="outcomeSummaryTextArea" layoutX="180.0" layoutY="647.0" prefHeight="50.0" prefWidth="480.0" />
+      <Button layoutX="20.0" layoutY="712.0" mnemonicParsing="false" onAction="#saveStatusButtonOnAction" prefHeight="25.0" prefWidth="112.0" text="Save Status" />
+      <Button layoutX="147.0" layoutY="712.0" mnemonicParsing="false" onAction="#backToDashboardButtonOnAction" prefHeight="25.0" prefWidth="160.0" text="Back to Dashboard" />
+   </children>
+</AnchorPane>

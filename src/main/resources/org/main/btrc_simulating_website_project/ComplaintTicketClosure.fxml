@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane prefHeight="493.0" prefWidth="700.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.main.btrc_simulating_website_project.ComplaintTicketClosureController">
+   <children>
+      <Label layoutX="259.0" layoutY="22.0" text="User-5 Goal-4: Complaint Ticket Closure" />
+      <Label layoutX="40.0" layoutY="138.0" text="Concluded Cases:" />
+      <TableView fx:id="concludedCasesTableView" layoutY="171.0" prefHeight="150.0" prefWidth="730.0">
+        <columns>
+          <TableColumn fx:id="ticketIdTableColumn" prefWidth="160.0" text="Ticket ID" />
+          <TableColumn fx:id="citizenNameTableColumn" prefWidth="160.0" text="Citizen Name" />
+          <TableColumn fx:id="operatorTableColumn" prefWidth="160.0" text="Operator" />
+          <TableColumn fx:id="statusTableColumn" prefWidth="160.0" text="Status" />
+        </columns>
+      </TableView>
+      <Button layoutX="503.0" layoutY="134.0" mnemonicParsing="false" onAction="#proceedToClosureButtonOnAction" prefHeight="25.0" prefWidth="168.0" text="Proceed to Closure" />
+      <Label fx:id="ticketIdLabel" layoutX="33.0" layoutY="53.0" prefHeight="17.0" prefWidth="310.0" text="Ticket ID:" />
+      <Label fx:id="finalDeterminationLabel" layoutX="432.0" layoutY="53.0" prefHeight="17.0" prefWidth="310.0" text="Final Determination:" />
+      <Label fx:id="investigationSummaryLabel" layoutX="33.0" layoutY="90.0" prefHeight="17.0" prefWidth="310.0" text="Investigation Summary:" />
+      <Label layoutX="432.0" layoutY="90.0" text="Closure Category:" />
+      <ComboBox fx:id="closureCategoryComboBox" layoutX="561.0" layoutY="86.0" prefWidth="150.0" />
+      <Label layoutX="128.0" layoutY="348.0" text="Closing Remarks:" />
+      <TextArea fx:id="closingRemarksTextArea" layoutX="231.0" layoutY="341.0" prefHeight="50.0" prefWidth="480.0" />
+      <CheckBox fx:id="sendCitizenNotificationCheckBox" layoutX="20.0" layoutY="391.0" mnemonicParsing="false" text="Send Citizen Notification" />
+      <Button layoutX="20.0" layoutY="438.0" mnemonicParsing="false" onAction="#closeTicketButtonOnAction" prefHeight="25.0" prefWidth="120.0" text="Close Ticket" />
+      <Button layoutX="545.0" layoutY="438.0" mnemonicParsing="false" onAction="#backToDashboardButtonOnAction" prefHeight="25.0" prefWidth="160.0" text="Back to Dashboard" />
+   </children>
+</AnchorPane>

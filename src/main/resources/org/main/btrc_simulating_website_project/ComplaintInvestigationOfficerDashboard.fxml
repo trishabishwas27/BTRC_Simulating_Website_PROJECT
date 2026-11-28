@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.shape.Line?>
+
+<AnchorPane prefHeight="593.0" prefWidth="700.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.main.btrc_simulating_website_project.ComplaintInvestigationOfficerDashboardController">
+   <children>
+      <Label layoutX="237.0" layoutY="21.0" text="Complaint Investigation Officer Dashboard" />
+      <Label fx:id="loggedInOfficerLabel" layoutX="185.0" layoutY="57.0" prefHeight="17.0" prefWidth="310.0" text="Logged-in Officer:" />
+      <Label layoutX="63.0" layoutY="83.0" text="Search Complaint Queue" />
+      <Label layoutX="30.0" layoutY="107.0" text="Ticket ID:" />
+      <TextField fx:id="ticketIdTextField" layoutX="130.0" layoutY="112.0" prefWidth="150.0" />
+      <Label layoutX="443.0" layoutY="116.0" text="Operator:" />
+      <TextField fx:id="operatorTextField" layoutX="510.0" layoutY="116.0" prefWidth="150.0" />
+      <Label layoutX="30.0" layoutY="143.0" text="Category:" />
+      <TextField fx:id="categoryTextField" layoutX="130.0" layoutY="152.0" prefWidth="150.0" />
+      <Button layoutX="510.0" layoutY="165.0" mnemonicParsing="false" onAction="#searchButtonOnAction" prefHeight="25.0" prefWidth="110.0" text="Search" />
+      <Label layoutX="33.0" layoutY="191.0" text="Complaint Queue:" />
+      <TableView fx:id="complaintQueueTableView" layoutX="20.0" layoutY="215.0" prefHeight="155.0" prefWidth="640.0">
+        <columns>
+          <TableColumn fx:id="ticketIdTableColumn" prefWidth="106.0" text="Ticket ID" />
+          <TableColumn fx:id="citizenNameTableColumn" prefWidth="106.0" text="Citizen Name" />
+          <TableColumn fx:id="operatorTableColumn" prefWidth="106.0" text="Operator" />
+          <TableColumn fx:id="categoryTableColumn" prefWidth="106.0" text="Category" />
+          <TableColumn fx:id="priorityTableColumn" prefWidth="106.0" text="Priority" />
+          <TableColumn fx:id="statusTableColumn" prefWidth="106.0" text="Status" />
+        </columns>
+      </TableView>
+      <Line endX="640.0" layoutX="20.0" layoutY="391.0" />
+      <Label layoutX="290.0" layoutY="402.0" text="Select a Goal" />
+      <Button layoutX="20.0" layoutY="433.0" mnemonicParsing="false" onAction="#investigateComplaintButtonOnAction" prefHeight="25.0" prefWidth="310.0" text="Investigate Complaint" />
+      <Button layoutX="345.0" layoutY="433.0" mnemonicParsing="false" onAction="#communicateWithOperatorButtonOnAction" prefHeight="25.0" prefWidth="310.0" text="Communicate with Operator" />
+      <Button layoutX="20.0" layoutY="468.0" mnemonicParsing="false" onAction="#warningIssuanceButtonOnAction" prefHeight="25.0" prefWidth="310.0" text="Warning Issuance" />
+      <Button layoutX="345.0" layoutY="468.0" mnemonicParsing="false" onAction="#complaintTicketClosureButtonOnAction" prefHeight="25.0" prefWidth="310.0" text="Complaint Ticket Closure" />
+      <Button layoutX="20.0" layoutY="503.0" mnemonicParsing="false" onAction="#complaintAnalyticsButtonOnAction" prefHeight="25.0" prefWidth="310.0" text="Complaint Analytics" />
+      <Button layoutX="345.0" layoutY="503.0" mnemonicParsing="false" onAction="#repeatOffenderMonitoringButtonOnAction" prefHeight="25.0" prefWidth="310.0" text="Repeat-Offender Monitoring" />
+      <Button layoutX="20.0" layoutY="538.0" mnemonicParsing="false" onAction="#disputeMediationButtonOnAction" prefHeight="25.0" prefWidth="310.0" text="Dispute Mediation" />
+      <Button layoutX="345.0" layoutY="538.0" mnemonicParsing="false" onAction="#closedCasesAppealsButtonOnAction" prefHeight="25.0" prefWidth="310.0" text="Closed Cases &amp; Appeals" />
+   </children>
+</AnchorPane>
