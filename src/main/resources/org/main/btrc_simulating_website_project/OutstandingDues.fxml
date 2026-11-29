@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane prefHeight="600.0" prefWidth="760.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.main.btrc_simulating_website_project.OutstandingDuesController">
+   <children>
+      <Label layoutX="30.0" layoutY="12.0" text="Outstanding Dues" style="-fx-font-size: 18; -fx-font-weight: bold;" />
+      <Button layoutX="30.0" layoutY="50.0" mnemonicParsing="false" onAction="#loadDuesButtonOnAction" prefWidth="219.0" text="Load Outstanding Dues" />
+      <Label fx:id="messageLabel" layoutX="30.0" layoutY="90.0" prefWidth="700.0" style="-fx-text-fill: red;" text="" />
+      <TableView fx:id="duesTableView" layoutX="30.0" layoutY="114.0" prefHeight="250.0" prefWidth="700.0">
+        <columns>
+          <TableColumn fx:id="operatorTableColumn" prefWidth="139.0" text="Operator" />
+          <TableColumn fx:id="unpaidCountTableColumn" prefWidth="139.0" text="No. of Unpaid Invoices" />
+          <TableColumn fx:id="totalOutstandingTableColumn" prefWidth="139.0" text="Total Outstanding (BDT)" />
+          <TableColumn fx:id="earliestDueDateTableColumn" prefWidth="139.0" text="Earliest Due Date" />
+          <TableColumn fx:id="hasOverdueTableColumn" prefWidth="139.0" text="Has Overdue?" />
+        </columns>
+      </TableView>
+      <Button layoutX="30.0" layoutY="374.0" mnemonicParsing="false" onAction="#backToDashboardButtonOnAction" prefWidth="183.0" text="Back to Dashboard" />
+   </children>
+</AnchorPane>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane prefHeight="600.0" prefWidth="760.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.main.btrc_simulating_website_project.CreateInvoiceController">
+   <children>
+      <Label layoutX="30.0" layoutY="12.0" text="Create Invoice" style="-fx-font-size: 18; -fx-font-weight: bold;" />
+      <Label layoutX="30.0" layoutY="50.0" text="Telecom Operator:" />
+      <ComboBox fx:id="operatorComboBox" layoutX="30.0" layoutY="70.0" prefWidth="340.0" />
+      <Label fx:id="operatorErrorLabel" layoutX="30.0" layoutY="96.0" prefWidth="340.0" style="-fx-text-fill: red; -fx-font-size: 11;" text="" />
+      <Label layoutX="400.0" layoutY="50.0" text="Fee Type:" />
+      <ComboBox fx:id="feeTypeComboBox" layoutX="400.0" layoutY="70.0" prefWidth="330.0" />
+      <Label fx:id="feeTypeErrorLabel" layoutX="400.0" layoutY="96.0" prefWidth="330.0" style="-fx-text-fill: red; -fx-font-size: 11;" text="" />
+      <Label layoutX="30.0" layoutY="124.0" text="Billing Month (MM-YYYY):" />
+      <TextField fx:id="billingMonthTextField" layoutX="30.0" layoutY="144.0" prefWidth="340.0" />
+      <Label fx:id="billingMonthErrorLabel" layoutX="30.0" layoutY="170.0" prefWidth="340.0" style="-fx-text-fill: red; -fx-font-size: 11;" text="" />
+      <Label layoutX="400.0" layoutY="124.0" text="Amount (BDT):" />
+      <TextField fx:id="amountTextField" layoutX="400.0" layoutY="144.0" prefWidth="330.0" />
+      <Label fx:id="amountErrorLabel" layoutX="400.0" layoutY="170.0" prefWidth="330.0" style="-fx-text-fill: red; -fx-font-size: 11;" text="" />
+      <Label layoutX="30.0" layoutY="198.0" text="Due Date (DD-MM-YYYY):" />
+      <TextField fx:id="dueDateTextField" layoutX="30.0" layoutY="218.0" prefWidth="340.0" />
+      <Label fx:id="dueDateErrorLabel" layoutX="30.0" layoutY="244.0" prefWidth="340.0" style="-fx-text-fill: red; -fx-font-size: 11;" text="" />
+      <Button layoutX="30.0" layoutY="272.0" mnemonicParsing="false" onAction="#createInvoiceButtonOnAction" prefWidth="156.0" text="Create Invoice" />
+      <Button layoutX="198.0" layoutY="272.0" mnemonicParsing="false" onAction="#cancelButtonOnAction" prefWidth="110.0" text="Cancel" />
+      <Button layoutX="320.0" layoutY="272.0" mnemonicParsing="false" onAction="#backToDashboardButtonOnAction" prefWidth="183.0" text="Back to Dashboard" />
+   </children>
+</AnchorPane>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane prefHeight="600.0" prefWidth="760.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.main.btrc_simulating_website_project.ViewInvoicesController">
+   <children>
+      <Label layoutX="30.0" layoutY="12.0" text="View Invoices" style="-fx-font-size: 18; -fx-font-weight: bold;" />
+      <Label layoutX="30.0" layoutY="50.0" text="Filter by Status:" />
+      <ComboBox fx:id="statusFilterComboBox" layoutX="30.0" layoutY="70.0" onAction="#statusFilterComboBoxOnAction" prefWidth="340.0" />
+      <Label fx:id="messageLabel" layoutX="30.0" layoutY="124.0" prefWidth="700.0" style="-fx-text-fill: red;" text="" />
+      <TableView fx:id="invoicesTableView" layoutX="30.0" layoutY="148.0" prefHeight="250.0" prefWidth="700.0">
+        <columns>
+          <TableColumn fx:id="invoiceIdTableColumn" prefWidth="99.0" text="Invoice ID" />
+          <TableColumn fx:id="operatorTableColumn" prefWidth="99.0" text="Operator" />
+          <TableColumn fx:id="feeTypeTableColumn" prefWidth="99.0" text="Fee Type" />
+          <TableColumn fx:id="billingMonthTableColumn" prefWidth="99.0" text="Billing Month" />
+          <TableColumn fx:id="amountTableColumn" prefWidth="99.0" text="Amount (BDT)" />
+          <TableColumn fx:id="dueDateTableColumn" prefWidth="99.0" text="Due Date" />
+          <TableColumn fx:id="statusTableColumn" prefWidth="99.0" text="Status" />
+        </columns>
+      </TableView>
+      <Button layoutX="30.0" layoutY="408.0" mnemonicParsing="false" onAction="#backToDashboardButtonOnAction" prefWidth="183.0" text="Back to Dashboard" />
+   </children>
+</AnchorPane>

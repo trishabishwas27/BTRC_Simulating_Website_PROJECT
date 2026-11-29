@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane prefHeight="600.0" prefWidth="760.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.main.btrc_simulating_website_project.EscalateComplaintController">
+   <children>
+      <Label layoutX="30.0" layoutY="12.0" text="Escalate Complaint" style="-fx-font-size: 18; -fx-font-weight: bold;" />
+      <TableView fx:id="complaintsTableView" layoutX="30.0" layoutY="50.0" prefHeight="120.0" prefWidth="700.0">
+        <columns>
+          <TableColumn fx:id="complaintIdTableColumn" prefWidth="139.0" text="Complaint ID" />
+          <TableColumn fx:id="callerNameTableColumn" prefWidth="139.0" text="Caller Name" />
+          <TableColumn fx:id="operatorTableColumn" prefWidth="139.0" text="Operator" />
+          <TableColumn fx:id="categoryTableColumn" prefWidth="139.0" text="Category" />
+          <TableColumn fx:id="dateLoggedTableColumn" prefWidth="139.0" text="Date Logged" />
+        </columns>
+      </TableView>
+      <Button layoutX="30.0" layoutY="180.0" mnemonicParsing="false" onAction="#selectComplaintButtonOnAction" prefWidth="174.0" text="Select Complaint" />
+      <Label fx:id="messageLabel" layoutX="30.0" layoutY="220.0" prefWidth="700.0" style="-fx-text-fill: red;" text="" />
+      <Label fx:id="complaintDetailsLabel" layoutX="30.0" layoutY="244.0" prefWidth="700.0" style="-fx-background-color: aqua;" text="Complaint Details:" />
+      <Label layoutX="30.0" layoutY="276.0" text="Escalation Reason:" />
+      <TextArea fx:id="reasonTextArea" layoutX="30.0" layoutY="296.0" prefHeight="50.0" prefWidth="700.0" />
+      <Label fx:id="reasonErrorLabel" layoutX="30.0" layoutY="348.0" prefWidth="700.0" style="-fx-text-fill: red; -fx-font-size: 11;" text="" />
+      <Label layoutX="30.0" layoutY="368.0" text="Priority:" />
+      <ComboBox fx:id="priorityComboBox" layoutX="30.0" layoutY="388.0" prefWidth="340.0" />
+      <Label fx:id="priorityErrorLabel" layoutX="30.0" layoutY="414.0" prefWidth="340.0" style="-fx-text-fill: red; -fx-font-size: 11;" text="" />
+      <Label layoutX="400.0" layoutY="368.0" text="Deadline (DD-MM-YYYY):" />
+      <TextField fx:id="deadlineTextField" layoutX="400.0" layoutY="388.0" prefWidth="330.0" />
+      <Label fx:id="deadlineErrorLabel" layoutX="400.0" layoutY="414.0" prefWidth="330.0" style="-fx-text-fill: red; -fx-font-size: 11;" text="" />
+      <Button layoutX="30.0" layoutY="442.0" mnemonicParsing="false" onAction="#submitEscalationButtonOnAction" prefWidth="183.0" text="Submit Escalation" />
+      <Button layoutX="225.0" layoutY="442.0" mnemonicParsing="false" onAction="#cancelButtonOnAction" prefWidth="110.0" text="Cancel" />
+      <Button layoutX="347.0" layoutY="442.0" mnemonicParsing="false" onAction="#backToDashboardButtonOnAction" prefWidth="183.0" text="Back to Dashboard" />
+   </children>
+</AnchorPane>
