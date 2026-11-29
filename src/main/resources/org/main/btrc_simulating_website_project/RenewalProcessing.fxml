@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane prefHeight="760.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.main.btrc_simulating_website_project.RenewalProcessingController">
+   <children>
+      <Label layoutX="30.0" layoutY="12.0" text="License Renewal Processing (Renewal / Transfer / Amendment)" style="-fx-font-size: 18; -fx-font-weight: bold;" />
+      <Label layoutX="30.0" layoutY="50.0" text="Add a request (imitates the operator's request). Details: new expiry DD-MM-YYYY / new holder name / new category" />
+      <ComboBox fx:id="licenseComboBox" layoutX="30.0" layoutY="72.0" prefWidth="150.0" promptText="License" />
+      <ComboBox fx:id="typeComboBox" layoutX="195.0" layoutY="72.0" prefWidth="150.0" promptText="Request type" />
+      <TextField fx:id="detailsTextField" layoutX="360.0" layoutY="72.0" prefWidth="330.0" promptText="Details" />
+      <Button layoutX="705.0" layoutY="72.0" mnemonicParsing="false" onAction="#addRequestButtonOnAction" prefWidth="160.0" text="Add Request" />
+      <Label layoutX="30.0" layoutY="108.0" text="Requests (read from the file):" />
+      <TableView fx:id="requestsTableView" layoutX="30.0" layoutY="128.0" prefHeight="150.0" prefWidth="835.0">
+        <columns>
+          <TableColumn fx:id="requestIdTableColumn" prefWidth="110.0" text="Request ID" />
+          <TableColumn fx:id="typeTableColumn" prefWidth="110.0" text="Type" />
+          <TableColumn fx:id="licenseTableColumn" prefWidth="110.0" text="License" />
+          <TableColumn fx:id="detailsTableColumn" prefWidth="330.0" text="Details" />
+          <TableColumn fx:id="statusTableColumn" prefWidth="160.0" text="Status" />
+        </columns>
+      </TableView>
+      <Label layoutX="30.0" layoutY="292.0" text="License registry (read from the file):" />
+      <TableView fx:id="licensesTableView" layoutX="30.0" layoutY="312.0" prefHeight="150.0" prefWidth="835.0">
+        <columns>
+          <TableColumn fx:id="licenseNoTableColumn" prefWidth="90.0" text="License No" />
+          <TableColumn fx:id="holderTableColumn" prefWidth="170.0" text="Holder" />
+          <TableColumn fx:id="categoryTableColumn" prefWidth="150.0" text="Category" />
+          <TableColumn fx:id="expiryTableColumn" prefWidth="95.0" text="Expiry" />
+          <TableColumn fx:id="licenseStatusTableColumn" prefWidth="75.0" text="Status" />
+          <TableColumn fx:id="historyTableColumn" prefWidth="255.0" text="History" />
+        </columns>
+      </TableView>
+      <Label layoutX="30.0" layoutY="478.0" text="Review the selected request:" />
+      <ComboBox fx:id="decisionComboBox" layoutX="30.0" layoutY="500.0" prefWidth="260.0" promptText="Decision" />
+      <TextArea fx:id="notesTextArea" layoutX="310.0" layoutY="500.0" prefHeight="70.0" prefWidth="555.0" promptText="Review notes (at least 10 characters)" wrapText="true" />
+      <Button layoutX="30.0" layoutY="590.0" mnemonicParsing="false" onAction="#submitDecisionButtonOnAction" prefWidth="180.0" text="Submit Decision" />
+      <Button layoutX="230.0" layoutY="590.0" mnemonicParsing="false" onAction="#simulateApprovalButtonOnAction" prefWidth="220.0" text="Simulate Approval (U11-1)" />
+      <Button layoutX="470.0" layoutY="590.0" mnemonicParsing="false" onAction="#applyChangeButtonOnAction" prefWidth="220.0" text="Apply Approved Change" />
+      <Label fx:id="messageLabel" layoutX="30.0" layoutY="635.0" prefWidth="835.0" style="-fx-text-fill: red;" text="" />
+      <Button layoutX="30.0" layoutY="680.0" mnemonicParsing="false" onAction="#backToDashboardButtonOnAction" prefWidth="183.0" text="Back to Dashboard" />
+   </children>
+</AnchorPane>
