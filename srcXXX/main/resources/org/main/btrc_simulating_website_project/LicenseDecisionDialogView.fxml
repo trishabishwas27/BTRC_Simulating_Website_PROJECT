@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox prefWidth="560.0" spacing="8.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="btrc.controller.LicenseDecisionDialogController">
+   <padding>
+      <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+   </padding>
+   <children>
+      <Label text="Record Decision" style="-fx-font-size: 22px; -fx-font-weight: bold;" />
+      <Label fx:id="requestInfoLabel" text="-" />
+      <Label text="Requirements check:" style="-fx-font-weight: bold;" />
+      <TextArea fx:id="missingTextArea" editable="false" prefHeight="110.0" wrapText="true" />
+      <Label text="Decision:" style="-fx-font-weight: bold;" />
+      <ComboBox fx:id="decisionComboBox" onAction="#decisionComboBoxOnAction" prefWidth="320.0" promptText="Select decision" />
+      <Label text="Conditions (Forward for Approval, optional):" style="-fx-font-weight: bold;" />
+      <TextArea fx:id="conditionsTextArea" prefHeight="60.0" wrapText="true" />
+      <Label text="Reason code (Reject):" style="-fx-font-weight: bold;" />
+      <ComboBox fx:id="reasonCodeComboBox" prefWidth="320.0" promptText="Select reason code" />
+      <Label text="Requested items, one per line (Request Additional Information):" style="-fx-font-weight: bold;" />
+      <TextArea fx:id="requestedItemsTextArea" prefHeight="70.0" wrapText="true" />
+      <Label text="Response deadline (Request Additional Information):" style="-fx-font-weight: bold;" />
+      <DatePicker fx:id="deadlineDatePicker" />
+      <Label fx:id="errorLabel" style="-fx-text-fill: #c62828;" wrapText="true" />
+      <HBox alignment="CENTER_RIGHT" spacing="10.0">
+         <children>
+            <Button mnemonicParsing="false" onAction="#submitDecisionButtonOnAction" text="Submit Decision" />
+            <Button mnemonicParsing="false" onAction="#cancelButtonOnAction" text="Cancel" />
+         </children>
+      </HBox>
+   </children>
+</VBox>
