@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane prefHeight="600.0" prefWidth="760.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.main.btrc_simulating_website_project.UpdateInvoiceController">
+   <children>
+      <Label layoutX="30.0" layoutY="12.0" text="Update Invoice" style="-fx-font-size: 18; -fx-font-weight: bold;" />
+      <TableView fx:id="invoicesTableView" layoutX="30.0" layoutY="50.0" prefHeight="160.0" prefWidth="700.0">
+        <columns>
+          <TableColumn fx:id="invoiceIdTableColumn" prefWidth="115.0" text="Invoice ID" />
+          <TableColumn fx:id="operatorTableColumn" prefWidth="115.0" text="Operator" />
+          <TableColumn fx:id="feeTypeTableColumn" prefWidth="115.0" text="Fee Type" />
+          <TableColumn fx:id="billingMonthTableColumn" prefWidth="115.0" text="Billing Month" />
+          <TableColumn fx:id="amountTableColumn" prefWidth="115.0" text="Amount (BDT)" />
+          <TableColumn fx:id="dueDateTableColumn" prefWidth="115.0" text="Due Date" />
+        </columns>
+      </TableView>
+      <Button layoutX="30.0" layoutY="220.0" mnemonicParsing="false" onAction="#selectInvoiceButtonOnAction" prefWidth="156.0" text="Select Invoice" />
+      <Button fx:id="editInvoiceButton" layoutX="198.0" layoutY="220.0" mnemonicParsing="false" onAction="#editInvoiceButtonOnAction" prefWidth="156.0" text="Update Invoice" />
+      <Button fx:id="cancelInvoiceButton" layoutX="366.0" layoutY="220.0" mnemonicParsing="false" onAction="#cancelInvoiceButtonOnAction" prefWidth="156.0" text="Cancel Invoice" />
+      <Label fx:id="messageLabel" layoutX="30.0" layoutY="260.0" prefWidth="700.0" style="-fx-text-fill: red;" text="" />
+      <Label layoutX="30.0" layoutY="284.0" text="New Amount (BDT):" />
+      <TextField fx:id="amountTextField" layoutX="30.0" layoutY="304.0" prefWidth="340.0" />
+      <Label fx:id="amountErrorLabel" layoutX="30.0" layoutY="330.0" prefWidth="340.0" style="-fx-text-fill: red; -fx-font-size: 11;" text="" />
+      <Label layoutX="400.0" layoutY="284.0" text="New Due Date (DD-MM-YYYY):" />
+      <TextField fx:id="dueDateTextField" layoutX="400.0" layoutY="304.0" prefWidth="330.0" />
+      <Label fx:id="dueDateErrorLabel" layoutX="400.0" layoutY="330.0" prefWidth="330.0" style="-fx-text-fill: red; -fx-font-size: 11;" text="" />
+      <Button fx:id="saveChangesButton" layoutX="30.0" layoutY="358.0" mnemonicParsing="false" onAction="#saveChangesButtonOnAction" prefWidth="138.0" text="Save Changes" />
+      <Button layoutX="180.0" layoutY="358.0" mnemonicParsing="false" onAction="#backToDashboardButtonOnAction" prefWidth="183.0" text="Back to Dashboard" />
+   </children>
+</AnchorPane>
