@@ -38,7 +38,6 @@ public class RecordPaymentController
         officerId = id;
     }
 
-    // clears every red message on this screen
     private void clearMessages(){
         invoiceIdErrorLabel.setText("");
         paymentAmountErrorLabel.setText("");
