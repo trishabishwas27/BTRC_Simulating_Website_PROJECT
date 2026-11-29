@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane prefHeight="430.0" prefWidth="700.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.main.btrc_simulating_website_project.ServiceDisruptionOfficerDashboardController">
+   <children>
+      <Label layoutX="232.0" layoutY="40.0" text="Service Disruption Officer Dashboard" />
+      <Label fx:id="loggedInOfficerLabel" layoutX="20.0" layoutY="103.0" prefHeight="17.0" prefWidth="310.0" text="Logged-in Officer:" />
+      <Label fx:id="ongoingOutagesLabel" layoutX="350.0" layoutY="103.0" prefHeight="17.0" prefWidth="310.0" text="Ongoing Outages:" />
+      <Label layoutX="296.0" layoutY="146.0" text="Select a Goal" />
+      <Button layoutX="20.0" layoutY="193.0" mnemonicParsing="false" onAction="#outageTrackingButtonOnAction" prefHeight="25.0" prefWidth="310.0" text="Outage Tracking" />
+      <Button layoutX="350.0" layoutY="193.0" mnemonicParsing="false" onAction="#fieldTeamDispatchButtonOnAction" prefHeight="25.0" prefWidth="310.0" text="Field Team Dispatch" />
+      <Button layoutX="20.0" layoutY="241.0" mnemonicParsing="false" onAction="#disruptionAdvisoriesButtonOnAction" prefHeight="25.0" prefWidth="310.0" text="Disruption Advisories" />
+      <Button layoutX="350.0" layoutY="241.0" mnemonicParsing="false" onAction="#qosSlaEvaluationButtonOnAction" prefHeight="25.0" prefWidth="310.0" text="QoS SLA Evaluation" />
+      <Button layoutX="20.0" layoutY="279.0" mnemonicParsing="false" onAction="#maintenanceApprovalsButtonOnAction" prefHeight="25.0" prefWidth="310.0" text="Maintenance Approvals" />
+      <Button layoutX="350.0" layoutY="279.0" mnemonicParsing="false" onAction="#restorationVerificationButtonOnAction" prefHeight="25.0" prefWidth="310.0" text="Restoration Verification" />
+      <Button layoutX="20.0" layoutY="327.0" mnemonicParsing="false" onAction="#regionalHotspotAnalysisButtonOnAction" prefHeight="25.0" prefWidth="310.0" text="Regional Hotspot Analysis" />
+      <Button layoutX="356.0" layoutY="327.0" mnemonicParsing="false" onAction="#postIncidentReviewsButtonOnAction" prefHeight="25.0" prefWidth="310.0" text="Post-Incident Reviews" />
+   </children>
+</AnchorPane>

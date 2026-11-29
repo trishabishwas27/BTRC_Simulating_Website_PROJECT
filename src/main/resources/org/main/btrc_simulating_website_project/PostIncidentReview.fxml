@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane prefHeight="493.0" prefWidth="700.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.main.btrc_simulating_website_project.PostIncidentReviewController">
+   <children>
+      <Label layoutX="158.0" layoutY="24.0" text="User-6 Goal-8: Post-Incident Root Cause &amp; Resilience Audit" />
+      <Label layoutX="20.0" layoutY="50.0" text="High and Critical Outages:" />
+      <TableView fx:id="highAndCriticalOutagesTableView" layoutX="20.0" layoutY="75.0" prefHeight="150.0" prefWidth="640.0">
+        <columns>
+          <TableColumn fx:id="outageIdTableColumn" prefWidth="106.0" text="Outage ID" />
+          <TableColumn fx:id="operatorTableColumn" prefWidth="106.0" text="Operator" />
+          <TableColumn fx:id="areaTableColumn" prefWidth="106.0" text="Area" />
+          <TableColumn fx:id="durationTableColumn" prefWidth="106.0" text="Duration" />
+          <TableColumn fx:id="rootCauseTableColumn" prefWidth="106.0" text="Root Cause" />
+          <TableColumn fx:id="pirStatusTableColumn" prefWidth="106.0" text="PIR Status" />
+        </columns>
+      </TableView>
+      <Button layoutX="14.0" layoutY="234.0" mnemonicParsing="false" onAction="#openPostIncidentReviewButtonOnAction" prefHeight="25.0" prefWidth="224.0" text="Open Post-Incident Review" />
+      <Label fx:id="outageTimelineLabel" layoutX="20.0" layoutY="269.0" prefHeight="17.0" prefWidth="310.0" text="Outage Timeline:" />
+      <Label fx:id="operatorRootCauseAnalysisLabel" layoutX="350.0" layoutY="269.0" prefHeight="17.0" prefWidth="310.0" text="Operator Root Cause Analysis:" />
+      <Label fx:id="preventiveActionPlanLabel" layoutX="20.0" layoutY="305.0" prefHeight="17.0" prefWidth="310.0" text="Preventive Action Plan:" />
+      <Label layoutX="350.0" layoutY="305.0" text="Review Status:" />
+      <ComboBox fx:id="reviewStatusComboBox" layoutX="510.0" layoutY="301.0" prefWidth="150.0" />
+      <Label layoutX="43.0" layoutY="341.0" text="Action Adequacy:" />
+      <ComboBox fx:id="actionAdequacyComboBox" layoutX="180.0" layoutY="337.0" prefWidth="150.0" />
+      <Label layoutX="350.0" layoutY="341.0" text="Follow-up Deadline:" />
+      <DatePicker fx:id="followUpDeadlineDatePicker" layoutX="510.0" layoutY="337.0" prefWidth="150.0" />
+      <Label layoutX="49.0" layoutY="389.0" text="Audit Remarks:" />
+      <TextArea fx:id="auditRemarksTextArea" layoutX="180.0" layoutY="373.0" prefHeight="50.0" prefWidth="480.0" />
+      <Button layoutX="20.0" layoutY="438.0" mnemonicParsing="false" onAction="#saveReviewButtonOnAction" prefHeight="25.0" prefWidth="112.0" text="Save Review" />
+      <Button layoutX="519.0" layoutY="438.0" mnemonicParsing="false" onAction="#backToDashboardButtonOnAction" prefHeight="25.0" prefWidth="160.0" text="Back to Dashboard" />
+   </children>
+</AnchorPane>

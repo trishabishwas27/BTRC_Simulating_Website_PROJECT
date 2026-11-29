@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane prefHeight="536.0" prefWidth="700.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.main.btrc_simulating_website_project.ComplaintAnalyticsController">
+   <children>
+      <Label layoutX="192.0" layoutY="22.0" text="User-5 Goal-5: Complaint Analytics &amp; SLA Reporting" />
+      <Label fx:id="totalComplaintsLabel" layoutX="20.0" layoutY="54.0" prefHeight="17.0" prefWidth="310.0" text="Total Complaints:" />
+      <Label fx:id="avgResolutionTimeLabel" layoutX="350.0" layoutY="54.0" prefHeight="17.0" prefWidth="310.0" text="Avg Resolution Time:" />
+      <Label fx:id="operatorFaultRateLabel" layoutX="20.0" layoutY="90.0" prefHeight="17.0" prefWidth="310.0" text="Operator Fault Rate:" />
+      <Label layoutX="359.0" layoutY="90.0" text="Start Date:" />
+      <DatePicker fx:id="startDateDatePicker" layoutX="435.0" layoutY="86.0" prefWidth="150.0" />
+      <Label layoutX="361.0" layoutY="124.0" text="End Date:" />
+      <DatePicker fx:id="endDateDatePicker" layoutX="435.0" layoutY="120.0" prefWidth="150.0" />
+      <Label layoutX="20.0" layoutY="182.0" text="Telecom Operator:" />
+      <ComboBox fx:id="telecomOperatorComboBox" layoutX="180.0" layoutY="178.0" prefWidth="150.0" />
+      <Label layoutX="350.0" layoutY="160.0" text="Complaint Category:" />
+      <ComboBox fx:id="complaintCategoryComboBox" layoutX="470.0" layoutY="156.0" prefWidth="150.0" />
+      <Label layoutX="20.0" layoutY="218.0" text="Ticket Status:" />
+      <ComboBox fx:id="ticketStatusComboBox" layoutX="180.0" layoutY="214.0" prefWidth="150.0" />
+      <Button layoutX="442.0" layoutY="223.0" mnemonicParsing="false" onAction="#generateAnalyticsButtonOnAction" prefHeight="25.0" prefWidth="168.0" text="Generate Analytics" />
+      <Label layoutX="30.0" layoutY="259.0" text="Summary Metrics:" />
+      <TableView fx:id="summaryMetricsTableView" layoutX="20.0" layoutY="286.0" prefHeight="110.0" prefWidth="640.0">
+        <columns>
+          <TableColumn fx:id="operatorTableColumn" prefWidth="128.0" text="Operator" />
+          <TableColumn fx:id="categoryTableColumn" prefWidth="128.0" text="Category" />
+          <TableColumn fx:id="totalComplaintsTableColumn" prefWidth="128.0" text="Total Complaints" />
+          <TableColumn fx:id="slaComplianceTableColumn" prefWidth="128.0" text="SLA Compliance" />
+          <TableColumn fx:id="faultPercentageTableColumn" prefWidth="128.0" text="Fault Percentage" />
+        </columns>
+      </TableView>
+      <Label layoutX="55.0" layoutY="427.0" text="Export Format:" />
+      <ComboBox fx:id="exportFormatComboBox" layoutX="148.0" layoutY="423.0" prefWidth="150.0" />
+      <Button layoutX="69.0" layoutY="481.0" mnemonicParsing="false" onAction="#exportReportButtonOnAction" prefHeight="25.0" prefWidth="128.0" text="Export Report" />
+      <Button layoutX="483.0" layoutY="481.0" mnemonicParsing="false" onAction="#backToDashboardButtonOnAction" prefHeight="25.0" prefWidth="160.0" text="Back to Dashboard" />
+   </children>
+</AnchorPane>
