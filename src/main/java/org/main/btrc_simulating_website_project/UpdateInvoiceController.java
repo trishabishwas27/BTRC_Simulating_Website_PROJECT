@@ -50,7 +50,6 @@ public class UpdateInvoiceController
         officerId = id;
     }
 
-    // clears every red message on this screen
     private void clearMessages(){
         messageLabel.setText("");
         amountErrorLabel.setText("");
