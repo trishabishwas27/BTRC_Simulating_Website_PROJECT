@@ -64,6 +64,7 @@ public class RegionalHotspotAnalysisController
             }
         } catch (Exception e) {
 
+
         }
 
         String selectedDistrict = districtComboBox.getValue();
