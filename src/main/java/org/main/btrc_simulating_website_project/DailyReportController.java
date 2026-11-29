@@ -38,7 +38,7 @@ public class DailyReportController
         agentId = id;
     }
 
-    // clears every red message on this screen
+    
     private void clearMessages(){
         reportDateErrorLabel.setText("");
         messageLabel.setText("");
