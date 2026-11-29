@@ -50,21 +50,7 @@ public class RegionalHotspotAnalysisController
 
     @javafx.fxml.FXML
     public void analyzeHotspotsButtonOnAction(ActionEvent actionEvent) {
-        ArrayList<ServiceDisruption> outageList = new ArrayList<>();
-        File f = new File("Outage.bin");
-        FileInputStream fis = null;
-        ObjectInputStream ois = null;
-
-        try {
-            fis = new FileInputStream(f);
-            ois = new ObjectInputStream(fis);
-            while (true) {
-                ServiceDisruption sd = (ServiceDisruption) ois.readObject();
-                outageList.add(sd);
-            }
-        } catch (Exception e) {
-            // ফাইল রিডিং শেষ
-        }
+        ArrayList<ServiceDisruption> outageList = getServiceDisruptions();
 
         String selectedDistrict = districtComboBox.getValue();
         String selectedOperator = telecomOperatorComboBox.getValue();
@@ -92,6 +78,25 @@ public class RegionalHotspotAnalysisController
         fiberCutPercentageLabel.setText("45%");
         powerFailurePercentageLabel.setText("35%");
         equipmentPercentageLabel.setText("20%");
+    }
+
+    private static ArrayList<ServiceDisruption> getServiceDisruptions() {
+        ArrayList<ServiceDisruption> outageList = new ArrayList<>();
+        File f = new File("Outage.bin");
+        FileInputStream fis = null;
+        ObjectInputStream ois = null;
+
+        try {
+            fis = new FileInputStream(f);
+            ois = new ObjectInputStream(fis);
+            while (true) {
+                ServiceDisruption sd = (ServiceDisruption) ois.readObject();
+                outageList.add(sd);
+            }
+        } catch (Exception e) {
+            // ফাইল রিডিং শেষ
+        }
+        return outageList;
     }
 
     @javafx.fxml.FXML

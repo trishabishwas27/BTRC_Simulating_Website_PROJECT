@@ -1,17 +1,20 @@
 package org.main.btrc_simulating_website_project;
 
-import java.io.Serializable;
 
-public class Investigation implements Serializable {
+public final class Investigation extends BtrcRecord {
+    private static final long serialVersionUID = 1L;
+
     private String ticketId;
     private String findings;
     private String evidence;
     private String determination;
     private String recommendedAction;
     private String attachments;
+    private Complaint linkedComplaint;   // HAS-A (aggregation): the complaint being investigated
 
     public Investigation(String ticketId, String findings, String evidence,
                          String determination, String recommendedAction, String attachments) {
+        super(ticketId);
         this.ticketId = ticketId;
         this.findings = findings;
         this.evidence = evidence;
@@ -19,6 +22,9 @@ public class Investigation implements Serializable {
         this.recommendedAction = recommendedAction;
         this.attachments = attachments;
     }
+
+    public Complaint getLinkedComplaint() { return linkedComplaint; }
+    public void setLinkedComplaint(Complaint linkedComplaint) { this.linkedComplaint = linkedComplaint; }
 
     public String getTicketId()
 
@@ -74,5 +80,10 @@ public class Investigation implements Serializable {
                 ", recommendedAction='" + recommendedAction + '\'' +
                 ", attachments='" + attachments + '\'' +
                 '}';
+    }
+
+    @Override
+    public String getRecordSummary() {
+        return "Investigation | Ticket: " + ticketId + " | Determination: " + determination;
     }
 }

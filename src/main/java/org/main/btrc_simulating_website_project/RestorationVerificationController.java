@@ -73,7 +73,7 @@ public class RestorationVerificationController
                     outageList.add(sd);
                 }
             } catch (Exception e) {
-                // ফাইল রিডিং শেষ
+
             }
 
             FileOutputStream fos = null;

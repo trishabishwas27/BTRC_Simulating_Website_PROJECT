@@ -1,11 +1,11 @@
 package org.main.btrc_simulating_website_project;
 
-import java.io.Serializable;
 import java.time.LocalDate;
 
-public class Communication implements Serializable {
+public final class Communication extends BtrcRecord {
+    private static final long serialVersionUID = 1L;
+
     private String ticketId;
-    private String operatorName;
     private String type;
     private String subject;
     private String message;
@@ -16,8 +16,8 @@ public class Communication implements Serializable {
 
     public Communication(String ticketId, String operatorName, String type, String subject,
                          String message, String attachments, LocalDate date, LocalDate deadline, String status) {
+        super(ticketId, operatorName);
         this.ticketId = ticketId;
-        this.operatorName = operatorName;
         this.type = type;
         this.subject = subject;
         this.message = message;
@@ -28,7 +28,7 @@ public class Communication implements Serializable {
     }
 
     public String getTicketId() { return ticketId; }
-    public String getOperatorName() { return operatorName; }
+    public String getOperatorName() { return getOperator(); }
     public String getType() { return type; }
     public String getSubject() { return subject; }
     public String getMessage() { return message; }
@@ -38,4 +38,9 @@ public class Communication implements Serializable {
     public String getStatus() { return status; }
 
     public void setStatus(String status) { this.status = status; }
+
+    @Override
+    public String getRecordSummary() {
+        return "Communication | Ticket: " + ticketId + " | Type: " + type + " | Status: " + status;
+    }
 }

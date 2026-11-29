@@ -215,7 +215,7 @@ public class OutageHandlingController
                     outageList.add(sd);
                 }
             } catch (Exception e) {
-                // ফাইল রিডিং শেষ
+
             }
 
             FileOutputStream fos = null;
