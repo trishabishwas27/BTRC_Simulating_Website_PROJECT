@@ -40,7 +40,7 @@ public class CreateInvoiceController
         officerId = id;
     }
 
-    // clears every red message on this screen
+   
     private void clearMessages(){
         operatorErrorLabel.setText("");
         feeTypeErrorLabel.setText("");
