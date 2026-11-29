@@ -17,7 +17,7 @@ public class AlertBox {
         a.showAndWait();
     }
 
-    // returns true if the user pressed OK, false if the user pressed Cancel
+   
     public static boolean askConfirm(String message){
         Alert a = new Alert(Alert.AlertType.CONFIRMATION);
         a.setContentText(message);
