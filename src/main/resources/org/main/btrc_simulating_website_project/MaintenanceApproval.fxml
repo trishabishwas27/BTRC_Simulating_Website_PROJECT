@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane prefHeight="579.0" prefWidth="700.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.main.btrc_simulating_website_project.MaintenanceApprovalController">
+   <children>
+      <Label layoutX="204.0" layoutY="38.0" text="User-6 Goal-5: Planned Maintenance Window Approval" />
+      <Label layoutX="27.0" layoutY="66.0" text="Pending Maintenance Requests:" />
+      <TableView fx:id="pendingMaintenanceRequestsTableView" layoutX="20.0" layoutY="98.0" prefHeight="151.0" prefWidth="640.0">
+        <columns>
+          <TableColumn fx:id="requestIdTableColumn" prefWidth="106.0" text="Request ID" />
+          <TableColumn fx:id="operatorTableColumn" prefWidth="106.0" text="Operator" />
+          <TableColumn fx:id="targetAreaTableColumn" prefWidth="106.0" text="Target Area" />
+          <TableColumn fx:id="affectedTechnologyTableColumn" prefWidth="106.0" text="Affected Technology" />
+          <TableColumn fx:id="proposedWindowTableColumn" prefWidth="106.0" text="Proposed Window" />
+          <TableColumn fx:id="estimatedImpactTableColumn" prefWidth="106.0" text="Estimated Impact" />
+        </columns>
+      </TableView>
+      <Button layoutX="37.0" layoutY="255.0" mnemonicParsing="false" onAction="#reviewRequestButtonOnAction" prefHeight="25.0" prefWidth="136.0" text="Review Request" />
+      <Label fx:id="conflictStatusLabel" layoutX="24.0" layoutY="300.0" prefHeight="17.0" prefWidth="310.0" text="Conflict Status:" />
+      <Label layoutX="383.0" layoutY="309.0" text="Decision:" />
+      <ComboBox fx:id="decisionComboBox" layoutX="505.0" layoutY="305.0" prefWidth="150.0" />
+      <Label layoutX="40.0" layoutY="349.0" text="Revised Start:" />
+      <DatePicker fx:id="revisedStartDatePicker" layoutX="166.0" layoutY="345.0" prefWidth="150.0" />
+      <Label layoutX="374.0" layoutY="349.0" text="Revised End:" />
+      <DatePicker fx:id="revisedEndDatePicker" layoutX="505.0" layoutY="345.0" prefWidth="150.0" />
+      <Label layoutX="40.0" layoutY="426.0" text="Officer Instructions:" />
+      <TextArea fx:id="officerInstructionsTextArea" layoutX="180.0" layoutY="426.0" prefHeight="50.0" prefWidth="480.0" />
+      <Button layoutX="20.0" layoutY="487.0" mnemonicParsing="false" onAction="#submitDecisionButtonOnAction" prefHeight="25.0" prefWidth="144.0" text="Submit Decision" />
+      <Button layoutX="505.0" layoutY="513.0" mnemonicParsing="false" onAction="#backToDashboardButtonOnAction" prefHeight="25.0" prefWidth="160.0" text="Back to Dashboard" />
+   </children>
+</AnchorPane>

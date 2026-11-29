@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane prefHeight="480.0" prefWidth="700.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.main.btrc_simulating_website_project.RegionalHotspotAnalysisController">
+   <children>
+      <Label layoutX="199.0" layoutY="22.0" text="User-6 Goal-7: Regional Disruption Heatmap &amp; Hotspot Analysis" />
+      <Label layoutX="20.0" layoutY="54.0" text="Start Date:" />
+      <DatePicker fx:id="startDateDatePicker" layoutX="180.0" layoutY="50.0" prefWidth="150.0" />
+      <Label layoutX="350.0" layoutY="54.0" text="End Date:" />
+      <DatePicker fx:id="endDateDatePicker" layoutX="510.0" layoutY="50.0" prefWidth="150.0" />
+      <Label layoutX="20.0" layoutY="90.0" text="Division:" />
+      <ComboBox fx:id="divisionComboBox" layoutX="180.0" layoutY="86.0" prefWidth="150.0" />
+      <Label layoutX="350.0" layoutY="90.0" text="District:" />
+      <ComboBox fx:id="districtComboBox" layoutX="510.0" layoutY="86.0" prefWidth="150.0" />
+      <Label layoutX="20.0" layoutY="126.0" text="Telecom Operator:" />
+      <ComboBox fx:id="telecomOperatorComboBox" layoutX="180.0" layoutY="122.0" prefWidth="150.0" />
+      <Label layoutX="350.0" layoutY="126.0" text="Technology:" />
+      <ComboBox fx:id="technologyComboBox" layoutX="510.0" layoutY="122.0" prefWidth="150.0" />
+      <Button layoutX="509.0" layoutY="164.0" mnemonicParsing="false" onAction="#analyzeHotspotsButtonOnAction" prefHeight="25.0" prefWidth="152.0" text="Analyze Hotspots" />
+      <Label layoutX="20.0" layoutY="203.0" text="Regional Hotspot Table:" />
+      <TableView fx:id="regionalHotspotTableTableView" layoutX="20.0" layoutY="228.0" prefHeight="110.0" prefWidth="640.0">
+        <columns>
+          <TableColumn fx:id="areaTableColumn" prefWidth="128.0" text="Area" />
+          <TableColumn fx:id="outageCountTableColumn" prefWidth="128.0" text="Outage Count" />
+          <TableColumn fx:id="downtimeHoursTableColumn" prefWidth="128.0" text="Downtime Hours" />
+          <TableColumn fx:id="affectedUsersTableColumn" prefWidth="128.0" text="Affected Users" />
+          <TableColumn fx:id="hotspotStatusTableColumn" prefWidth="128.0" text="Hotspot Status" />
+        </columns>
+      </TableView>
+      <Label fx:id="fiberCutPercentageLabel" layoutX="20.0" layoutY="357.0" prefHeight="17.0" prefWidth="310.0" text="Fiber Cut Percentage:" />
+      <Label fx:id="powerFailurePercentageLabel" layoutX="385.0" layoutY="357.0" prefHeight="17.0" prefWidth="310.0" text="Power Failure Percentage:" />
+      <Label fx:id="equipmentPercentageLabel" layoutX="20.0" layoutY="393.0" prefHeight="17.0" prefWidth="310.0" text="Equipment Percentage:" />
+      <Button layoutX="20.0" layoutY="425.0" mnemonicParsing="false" onAction="#exportHotspotReportCsvButtonOnAction" prefHeight="25.0" prefWidth="240.0" text="Export Hotspot Report (CSV)" />
+      <Button layoutX="500.0" layoutY="425.0" mnemonicParsing="false" onAction="#backToDashboardButtonOnAction" prefHeight="25.0" prefWidth="160.0" text="Back to Dashboard" />
+   </children>
+</AnchorPane>
