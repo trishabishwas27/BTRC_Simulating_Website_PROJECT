@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane prefHeight="598.0" prefWidth="700.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.main.btrc_simulating_website_project.DisruptionAdvisoryController">
+   <children>
+      <Label layoutX="189.0" layoutY="21.0" text="User-6 Goal-3: Public &amp; Operator Outage Advisory Issuance" />
+      <Label layoutX="33.0" layoutY="39.0" text="Advisory Management:" />
+      <TableView fx:id="advisoryManagementTableView" layoutX="27.0" layoutY="68.0" prefHeight="161.0" prefWidth="640.0">
+        <columns>
+          <TableColumn fx:id="advisoryIdTableColumn" prefWidth="91.0" text="Advisory ID" />
+          <TableColumn fx:id="linkedOutageIdTableColumn" prefWidth="91.0" text="Linked Outage ID" />
+          <TableColumn fx:id="audienceTableColumn" prefWidth="91.0" text="Audience" />
+          <TableColumn fx:id="operatorTableColumn" prefWidth="91.0" text="Operator" />
+          <TableColumn fx:id="regionTableColumn" prefWidth="91.0" text="Region" />
+          <TableColumn fx:id="statusTableColumn" prefWidth="91.0" text="Status" />
+          <TableColumn fx:id="publishedTimeTableColumn" prefWidth="91.0" text="Published Time" />
+        </columns>
+      </TableView>
+      <Button layoutX="518.0" layoutY="243.0" mnemonicParsing="false" onAction="#issueNewAdvisoryButtonOnAction" prefHeight="25.0" prefWidth="168.0" text="Issue New Advisory" />
+      <Label layoutX="48.0" layoutY="247.0" text="Linked Outage ID:" />
+      <TextField fx:id="linkedOutageIdTextField" layoutX="172.0" layoutY="243.0" prefWidth="150.0" />
+      <Button layoutX="329.0" layoutY="243.0" mnemonicParsing="false" onAction="#loadOutageDetailsButtonOnAction" prefHeight="25.0" prefWidth="176.0" text="Load Outage Details" />
+      <Label fx:id="operatorNameLabel" layoutX="44.0" layoutY="287.0" prefHeight="17.0" prefWidth="310.0" text="Operator Name:" />
+      <Label fx:id="affectedAreaLabel" layoutX="363.0" layoutY="287.0" prefHeight="17.0" prefWidth="310.0" text="Affected Area:" />
+      <Label fx:id="technologyLabel" layoutX="44.0" layoutY="322.0" prefHeight="17.0" prefWidth="310.0" text="Technology:" />
+      <Label layoutX="361.0" layoutY="322.0" text="Target Audience:" />
+      <ComboBox fx:id="targetAudienceComboBox" layoutX="491.0" layoutY="318.0" prefWidth="150.0" />
+      <Label layoutX="40.0" layoutY="360.0" text="Advisory Title:" />
+      <TextField fx:id="advisoryTitleTextField" layoutX="163.0" layoutY="356.0" prefWidth="150.0" />
+      <Label layoutX="360.0" layoutY="360.0" text="Affected Services:" />
+      <TextField fx:id="affectedServicesTextField" layoutX="491.0" layoutY="356.0" prefWidth="150.0" />
+      <Label layoutX="36.0" layoutY="408.0" text="Expected Restoration:" />
+      <DatePicker fx:id="expectedRestorationDatePicker" layoutX="163.0" layoutY="404.0" prefWidth="150.0" />
+      <Label layoutX="45.0" layoutY="455.0" text="Advisory Message:" />
+      <TextArea fx:id="advisoryMessageTextArea" layoutX="166.0" layoutY="447.0" prefHeight="50.0" prefWidth="480.0" />
+      <Button layoutX="33.0" layoutY="529.0" mnemonicParsing="false" onAction="#publishAdvisoryButtonOnAction" prefHeight="25.0" prefWidth="152.0" text="Publish Advisory" />
+      <Button layoutX="505.0" layoutY="529.0" mnemonicParsing="false" onAction="#backToDashboardButtonOnAction" prefHeight="25.0" prefWidth="160.0" text="Back to Dashboard" />
+   </children>
+</AnchorPane>

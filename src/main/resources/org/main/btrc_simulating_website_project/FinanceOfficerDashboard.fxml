@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane prefHeight="600.0" prefWidth="760.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.main.btrc_simulating_website_project.FinanceOfficerDashboardController">
+   <children>
+      <Label layoutX="30.0" layoutY="12.0" text="Finance Officer Dashboard" style="-fx-font-size: 18; -fx-font-weight: bold;" />
+      <Label fx:id="welcomeLabel" layoutX="30.0" layoutY="60.0" prefWidth="700.0" style="-fx-background-color: aqua; -fx-font-size: 14;" text="Welcome:" />
+      <Button layoutX="30.0" layoutY="110.0" mnemonicParsing="false" onAction="#createInvoiceButtonOnAction" prefHeight="60.0" prefWidth="330.0" style="-fx-font-size: 15;" text="Create Invoice" />
+      <Button layoutX="400.0" layoutY="110.0" mnemonicParsing="false" onAction="#viewInvoicesButtonOnAction" prefHeight="60.0" prefWidth="330.0" style="-fx-font-size: 15;" text="View Invoices" />
+      <Button layoutX="30.0" layoutY="190.0" mnemonicParsing="false" onAction="#recordPaymentButtonOnAction" prefHeight="60.0" prefWidth="330.0" style="-fx-font-size: 15;" text="Record Payment" />
+      <Button layoutX="400.0" layoutY="190.0" mnemonicParsing="false" onAction="#outstandingDuesButtonOnAction" prefHeight="60.0" prefWidth="330.0" style="-fx-font-size: 15;" text="Outstanding Dues" />
+      <Button layoutX="30.0" layoutY="270.0" mnemonicParsing="false" onAction="#operatorStatementButtonOnAction" prefHeight="60.0" prefWidth="330.0" style="-fx-font-size: 15;" text="Operator Statement" />
+      <Button layoutX="400.0" layoutY="270.0" mnemonicParsing="false" onAction="#updateInvoiceButtonOnAction" prefHeight="60.0" prefWidth="330.0" style="-fx-font-size: 15;" text="Update Invoice" />
+      <Button layoutX="30.0" layoutY="350.0" mnemonicParsing="false" onAction="#recordExpenseButtonOnAction" prefHeight="60.0" prefWidth="330.0" style="-fx-font-size: 15;" text="Record Expense" />
+      <Button layoutX="400.0" layoutY="350.0" mnemonicParsing="false" onAction="#financialReportButtonOnAction" prefHeight="60.0" prefWidth="330.0" style="-fx-font-size: 15;" text="Financial Report" />
+   </children>
+</AnchorPane>

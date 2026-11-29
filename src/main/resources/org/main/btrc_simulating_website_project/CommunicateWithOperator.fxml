@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane prefHeight="493.0" prefWidth="700.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.main.btrc_simulating_website_project.CommunicateWithOperatorController">
+   <children>
+      <Label layoutX="215.0" layoutY="23.0" text="User-5 Goal-2: Communicate with Telecom Operator" />
+      <Label layoutX="41.0" layoutY="50.0" text="Communication Thread:" />
+      <TableView fx:id="communicationThreadTableView" layoutX="35.0" layoutY="267.0" prefHeight="110.0" prefWidth="640.0">
+        <columns>
+          <TableColumn fx:id="dateTableColumn" prefWidth="128.0" text="Date" />
+          <TableColumn fx:id="typeTableColumn" prefWidth="128.0" text="Type" />
+          <TableColumn fx:id="subjectTableColumn" prefWidth="128.0" text="Subject" />
+          <TableColumn fx:id="statusTableColumn" prefWidth="128.0" text="Status" />
+          <TableColumn fx:id="deadlineTableColumn" prefWidth="128.0" text="Deadline" />
+        </columns>
+      </TableView>
+      <Button layoutX="336.0" layoutY="438.0" mnemonicParsing="false" onAction="#markReviewedButtonOnAction" prefHeight="25.0" prefWidth="128.0" text="Mark Reviewed" />
+      <Label fx:id="ticketIdLabel" layoutX="41.0" layoutY="77.0" prefHeight="17.0" prefWidth="310.0" text="Ticket ID:" />
+      <Label fx:id="operatorNameLabel" layoutX="373.0" layoutY="77.0" prefHeight="17.0" prefWidth="310.0" text="Operator Name:" />
+      <Label layoutX="26.0" layoutY="121.0" text="Communication Type:" />
+      <ComboBox fx:id="communicationTypeComboBox" layoutX="168.0" layoutY="117.0" prefWidth="150.0" />
+      <Label layoutX="368.0" layoutY="112.0" text="Response Deadline:" />
+      <DatePicker fx:id="responseDeadlineDatePicker" layoutX="514.0" layoutY="108.0" prefWidth="150.0" />
+      <Label layoutX="41.0" layoutY="207.0" text="Subject:" />
+      <TextField fx:id="subjectTextField" layoutX="93.0" layoutY="203.0" prefWidth="150.0" />
+      <Label layoutX="373.0" layoutY="144.0" text="Attachments:" />
+      <TextField fx:id="attachmentsTextField" layoutX="510.0" layoutY="140.0" prefWidth="150.0" />
+      <Label layoutX="255.0" layoutY="177.0" text="Message:" />
+      <TextArea fx:id="messageTextArea" layoutX="316.0" layoutY="169.0" prefHeight="50.0" prefWidth="353.0" />
+      <Button layoutX="20.0" layoutY="438.0" mnemonicParsing="false" onAction="#cancelButtonOnAction" prefHeight="25.0" prefWidth="110.0" text="Cancel" />
+      <Button layoutX="145.0" layoutY="438.0" mnemonicParsing="false" onAction="#sendCommunicationButtonOnAction" prefHeight="25.0" prefWidth="168.0" text="Send Communication" />
+      <Button layoutX="493.0" layoutY="438.0" mnemonicParsing="false" onAction="#backToDashboardButtonOnAction" prefHeight="25.0" prefWidth="160.0" text="Back to Dashboard" />
+   </children>
+</AnchorPane>

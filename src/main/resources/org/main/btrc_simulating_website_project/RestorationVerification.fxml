@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane prefHeight="513.0" prefWidth="700.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.main.btrc_simulating_website_project.RestorationVerificationController">
+   <children>
+      <Label layoutX="134.0" layoutY="31.0" text="User-6 Goal-6: Outage Restoration Verification &amp; Closure" />
+      <Label layoutX="20.0" layoutY="70.0" text="Restored Outages:" />
+      <TableView fx:id="restoredOutagesTableView" layoutX="20.0" layoutY="97.0" prefHeight="140.0" prefWidth="640.0">
+        <columns>
+          <TableColumn fx:id="outageIdTableColumn" prefWidth="106.0" text="Outage ID" />
+          <TableColumn fx:id="operatorTableColumn" prefWidth="106.0" text="Operator" />
+          <TableColumn fx:id="areaTableColumn" prefWidth="106.0" text="Area" />
+          <TableColumn fx:id="restorationTimeTableColumn" prefWidth="106.0" text="Restoration Time" />
+          <TableColumn fx:id="durationTableColumn" prefWidth="106.0" text="Duration" />
+          <TableColumn fx:id="newComplaintsTableColumn" prefWidth="106.0" text="New Complaints" />
+        </columns>
+      </TableView>
+      <Button layoutX="522.0" layoutY="244.0" mnemonicParsing="false" onAction="#verifyCloseButtonOnAction" prefHeight="25.0" prefWidth="136.0" text="Verify &amp; Close" />
+      <Label fx:id="verificationSummaryLabel" layoutX="40.0" layoutY="287.0" prefHeight="17.0" prefWidth="310.0" text="Verification Summary:" />
+      <Label layoutX="360.0" layoutY="287.0" text="Verification Outcome:" />
+      <ComboBox fx:id="verificationOutcomeComboBox" layoutX="509.0" layoutY="283.0" prefWidth="150.0" />
+      <Label layoutX="40.0" layoutY="334.0" text="Final Root Cause:" />
+      <TextField fx:id="finalRootCauseTextField" layoutX="210.0" layoutY="330.0" prefWidth="150.0" />
+      <Label layoutX="37.0" layoutY="395.0" text="Verification Notes:" />
+      <TextArea fx:id="verificationNotesTextArea" layoutX="210.0" layoutY="379.0" prefHeight="50.0" prefWidth="480.0" />
+      <Button layoutX="26.0" layoutY="458.0" mnemonicParsing="false" onAction="#confirmVerificationButtonOnAction" prefHeight="25.0" prefWidth="184.0" text="Confirm Verification" />
+      <Button layoutX="510.0" layoutY="458.0" mnemonicParsing="false" onAction="#backToDashboardButtonOnAction" prefHeight="25.0" prefWidth="160.0" text="Back to Dashboard" />
+   </children>
+</AnchorPane>
