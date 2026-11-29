@@ -48,7 +48,6 @@ public class EscalateComplaintController
         agentId = id;
     }
 
-    // clears every red message on this screen
     private void clearMessages(){
         messageLabel.setText("");
         reasonErrorLabel.setText("");
