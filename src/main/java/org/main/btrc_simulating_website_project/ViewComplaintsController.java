@@ -40,7 +40,6 @@ public class ViewComplaintsController
         agentId = id;
     }
 
-    // clears every red message on this screen
     private void clearMessages(){
         datePickerErrorLabel.setText("");
         messageLabel.setText("");
