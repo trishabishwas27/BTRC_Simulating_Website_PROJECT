@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane prefHeight="640.0" prefWidth="860.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.main.btrc_simulating_website_project.ReviewApplicationController">
+   <children>
+      <Label layoutX="30.0" layoutY="12.0" text="Review License Application and Issue License" style="-fx-font-size: 18; -fx-font-weight: bold;" />
+      <Label layoutX="30.0" layoutY="50.0" text="Add a new application (imitates the operator's submission):" />
+      <TextField fx:id="operatorTextField" layoutX="30.0" layoutY="72.0" prefWidth="240.0" promptText="Operator name" />
+      <ComboBox fx:id="categoryComboBox" layoutX="285.0" layoutY="72.0" prefWidth="250.0" promptText="License category" />
+      <Button layoutX="550.0" layoutY="72.0" mnemonicParsing="false" onAction="#addApplicationButtonOnAction" prefWidth="160.0" text="Add Application" />
+      <TableView fx:id="requestsTableView" layoutX="30.0" layoutY="112.0" prefHeight="230.0" prefWidth="800.0">
+        <columns>
+          <TableColumn fx:id="requestIdTableColumn" prefWidth="110.0" text="Request ID" />
+          <TableColumn fx:id="operatorTableColumn" prefWidth="190.0" text="Operator" />
+          <TableColumn fx:id="categoryTableColumn" prefWidth="170.0" text="Category" />
+          <TableColumn fx:id="dateTableColumn" prefWidth="100.0" text="Date" />
+          <TableColumn fx:id="statusTableColumn" prefWidth="130.0" text="Status" />
+          <TableColumn fx:id="licenseNoTableColumn" prefWidth="100.0" text="License No" />
+        </columns>
+      </TableView>
+      <Label layoutX="30.0" layoutY="358.0" text="Review the selected application:" />
+      <ComboBox fx:id="decisionComboBox" layoutX="30.0" layoutY="380.0" prefWidth="260.0" promptText="Decision" />
+      <TextArea fx:id="notesTextArea" layoutX="310.0" layoutY="380.0" prefHeight="70.0" prefWidth="520.0" promptText="Review notes (at least 10 characters)" wrapText="true" />
+      <Button layoutX="30.0" layoutY="470.0" mnemonicParsing="false" onAction="#submitDecisionButtonOnAction" prefWidth="180.0" text="Submit Decision" />
+      <Button layoutX="230.0" layoutY="470.0" mnemonicParsing="false" onAction="#simulateApprovalButtonOnAction" prefWidth="220.0" text="Simulate Approval (U11-1)" />
+      <Button layoutX="470.0" layoutY="470.0" mnemonicParsing="false" onAction="#issueLicenseButtonOnAction" prefWidth="180.0" text="Issue License" />
+      <Label fx:id="messageLabel" layoutX="30.0" layoutY="515.0" prefWidth="800.0" style="-fx-text-fill: red;" text="" />
+      <Button layoutX="30.0" layoutY="560.0" mnemonicParsing="false" onAction="#backToDashboardButtonOnAction" prefWidth="183.0" text="Back to Dashboard" />
+   </children>
+</AnchorPane>
