@@ -40,7 +40,6 @@ public class RecordCallController
         agentId = id;
     }
 
-    // clears every red message on this screen
     private void clearMessages(){
         contactNumberErrorLabel.setText("");
         callTypeErrorLabel.setText("");
