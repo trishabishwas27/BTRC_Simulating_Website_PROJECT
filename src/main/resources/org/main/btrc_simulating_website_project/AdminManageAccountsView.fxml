@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane prefHeight="500.0" prefWidth="650.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.main.btrc_simulating_website_project.AdminManageAccountsViewController">
+   <children>
+      <Label layoutX="25.0" layoutY="18.0" text="Manage User Accounts" />
+      <Button layoutX="545.0" layoutY="14.0" mnemonicParsing="false" onAction="#backToDashboardOnAction" prefWidth="80.0" text="Back" />
+      <Label layoutX="25.0" layoutY="60.0" text="User ID:" />
+      <TextField fx:id="userIdTextField" layoutX="115.0" layoutY="56.0" prefWidth="180.0" />
+      <Label layoutX="330.0" layoutY="60.0" text="Full Name:" />
+      <TextField fx:id="fullNameTextField" layoutX="420.0" layoutY="56.0" prefWidth="205.0" />
+      <Label layoutX="25.0" layoutY="100.0" text="User Type:" />
+      <ComboBox fx:id="userTypeComboBox" layoutX="115.0" layoutY="96.0" prefWidth="180.0" />
+      <Label layoutX="330.0" layoutY="100.0" text="Role:" />
+      <ComboBox fx:id="roleComboBox" layoutX="420.0" layoutY="96.0" prefWidth="205.0" />
+      <Label layoutX="25.0" layoutY="140.0" text="Status:" />
+      <ComboBox fx:id="statusComboBox" layoutX="115.0" layoutY="136.0" prefWidth="180.0" />
+      <Button layoutX="330.0" layoutY="136.0" mnemonicParsing="false" onAction="#saveButtonOnAction" prefWidth="135.0" text="Save" />
+      <Button layoutX="490.0" layoutY="136.0" mnemonicParsing="false" onAction="#updateButtonOnAction" prefWidth="135.0" text="Update" />
+      <TableView fx:id="accountTableView" layoutX="25.0" layoutY="185.0" prefHeight="290.0" prefWidth="600.0">
+        <columns>
+          <TableColumn fx:id="userIdColumn" prefWidth="90.0" text="User ID" />
+          <TableColumn fx:id="fullNameColumn" prefWidth="150.0" text="Full Name" />
+          <TableColumn fx:id="userTypeColumn" prefWidth="100.0" text="User Type" />
+          <TableColumn fx:id="roleColumn" prefWidth="170.0" text="Role" />
+          <TableColumn fx:id="statusColumn" prefWidth="88.0" text="Status" />
+        </columns>
+      </TableView>
+   </children>
+</AnchorPane>

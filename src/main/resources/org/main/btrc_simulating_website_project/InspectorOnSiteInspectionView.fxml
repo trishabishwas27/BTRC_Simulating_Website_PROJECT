@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane prefHeight="500.0" prefWidth="650.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.main.btrc_simulating_website_project.InspectorOnSiteInspectionViewController">
+   <children>
+      <Label layoutX="25.0" layoutY="18.0" text="Perform On-Site Inspections" />
+      <Button layoutX="545.0" layoutY="14.0" mnemonicParsing="false" onAction="#backToDashboardOnAction" prefWidth="80.0" text="Back" />
+      <Label layoutX="25.0" layoutY="60.0" text="Inspection ID:" />
+      <TextField fx:id="inspectionIdTextField" layoutX="115.0" layoutY="56.0" prefWidth="180.0" />
+      <Label layoutX="330.0" layoutY="60.0" text="Site/Tower ID:" />
+      <TextField fx:id="siteIdTextField" layoutX="420.0" layoutY="56.0" prefWidth="205.0" />
+      <Label layoutX="25.0" layoutY="100.0" text="Location:" />
+      <TextField fx:id="locationTextField" layoutX="115.0" layoutY="96.0" prefWidth="180.0" />
+      <Label layoutX="330.0" layoutY="100.0" text="Date:" />
+      <DatePicker fx:id="inspectionDatePicker" layoutX="420.0" layoutY="96.0" prefWidth="205.0" />
+      <Label layoutX="25.0" layoutY="140.0" text="Outcome:" />
+      <ComboBox fx:id="outcomeComboBox" layoutX="115.0" layoutY="136.0" prefWidth="180.0" />
+      <Button layoutX="330.0" layoutY="136.0" mnemonicParsing="false" onAction="#saveButtonOnAction" prefWidth="135.0" text="Save" />
+      <Button layoutX="490.0" layoutY="136.0" mnemonicParsing="false" onAction="#updateButtonOnAction" prefWidth="135.0" text="Update" />
+      <TableView fx:id="inspectionTableView" layoutX="25.0" layoutY="185.0" prefHeight="290.0" prefWidth="600.0">
+        <columns>
+          <TableColumn fx:id="inspectionIdColumn" prefWidth="100.0" text="Inspection ID" />
+          <TableColumn fx:id="siteIdColumn" prefWidth="110.0" text="Site/Tower ID" />
+          <TableColumn fx:id="locationColumn" prefWidth="140.0" text="Location" />
+          <TableColumn fx:id="inspectionDateColumn" prefWidth="120.0" text="Date" />
+          <TableColumn fx:id="outcomeColumn" prefWidth="128.0" text="Outcome" />
+        </columns>
+      </TableView>
+   </children>
+</AnchorPane>
