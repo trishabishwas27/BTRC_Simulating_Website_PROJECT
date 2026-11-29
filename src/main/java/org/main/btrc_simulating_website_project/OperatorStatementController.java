@@ -48,7 +48,6 @@ public class OperatorStatementController
         officerId = id;
     }
 
-    // clears every red message on this screen
     private void clearMessages(){
         searchErrorLabel.setText("");
         messageLabel.setText("");
