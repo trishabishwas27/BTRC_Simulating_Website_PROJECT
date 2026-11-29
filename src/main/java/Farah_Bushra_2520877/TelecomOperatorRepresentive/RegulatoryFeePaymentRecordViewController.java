@@ -1,16 +1,11 @@
-
 package Farah_Bushra_2520877.TelecomOperatorRepresentive;
 
-import Farah_Bushra_2520877.BushraApplication;
+import Farah_Bushra_2520877.Helper;
 import Farah_Bushra_2520877.CitizenServiceUser.AppendableObjectOutputStream;
 
 import javafx.event.ActionEvent;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
-import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
-import javafx.stage.Stage;
 
 import java.io.*;
 import java.time.LocalDate;
@@ -51,14 +46,11 @@ public class RegulatoryFeePaymentRecordViewController
     @javafx.fxml.FXML
     private TextField outputLabel;
 
-    private ArrayList<RegulatoryFeePaymentRecord> paymentList;
-
-    private boolean fileLoaded;
+    private ArrayList<RegulatoryFeePaymentRecord> paymentList =
+            new ArrayList<>();
 
     @javafx.fxml.FXML
     public void initialize() {
-
-        paymentList = new ArrayList<RegulatoryFeePaymentRecord>();
 
         feeTypeComboBox.getItems().addAll(
                 "License Fee",
@@ -76,109 +68,45 @@ public class RegulatoryFeePaymentRecordViewController
         );
 
         operatorTableCol.setCellValueFactory(
-                new PropertyValueFactory<>("operatorName"));
+                new PropertyValueFactory<>("operatorName")
+        );
 
         feeTypeTableCol.setCellValueFactory(
-                new PropertyValueFactory<>("feeType"));
+                new PropertyValueFactory<>("feeType")
+        );
 
         amountTableCol.setCellValueFactory(
-                new PropertyValueFactory<>("amountPaid"));
+                new PropertyValueFactory<>("amountPaid")
+        );
 
         methodTableCol.setCellValueFactory(
-                new PropertyValueFactory<>("paymentMethod"));
+                new PropertyValueFactory<>("paymentMethod")
+        );
 
         refferenceTableCol.setCellValueFactory(
-                new PropertyValueFactory<>("transactionReference"));
+                new PropertyValueFactory<>("transactionReference")
+        );
 
         dateTableCOl.setCellValueFactory(
-                new PropertyValueFactory<>("paymentDate"));
+                new PropertyValueFactory<>("paymentDate")
+        );
 
         remarksTableCol.setCellValueFactory(
-                new PropertyValueFactory<>("remarks"));
-
-        outputLabel.setEditable(false);
-
-        loadPaymentRecords();
-
-        showPaymentRecords();
-    }
-
-    public void loadPaymentRecords() {
-
-        paymentList.clear();
-
-        File f = new File("RegulatoryFeePaymentRecord.bin");
-
-        fileLoaded = false;
-
-        if (!f.exists()) {
-
-            fileLoaded = true;
-            return;
-        }
-
-        FileInputStream fis = null;
-        ObjectInputStream ois = null;
+                new PropertyValueFactory<>("remarks")
+        );
 
         try {
 
-            fis = new FileInputStream(f);
-            ois = new ObjectInputStream(fis);
+            paymentList = loadPaymentRecords();
 
-            while (true) {
-
-                paymentList.add(
-                        (RegulatoryFeePaymentRecord)
-                                ois.readObject()
-                );
-            }
+            showPaymentRecords();
         }
-        catch (EOFException e) {
+        catch (IOException e) {
 
-            if (ois != null) {
-                fileLoaded = true;
-            }
+            outputLabel.setText(
+                    "Unable to load previous payment records."
+            );
         }
-        catch (Exception e) {
-
-            outputLabel.setText("Unable to load previous payment records.");
-        }
-
-        try {
-
-            if (ois != null) {
-                ois.close();
-            }
-            else if (fis != null) {
-                fis.close();
-            }
-        }
-        catch (Exception e) {
-
-        }
-    }
-
-    public void showPaymentRecords() {
-
-        tableView.getItems().clear();
-
-        for (RegulatoryFeePaymentRecord payment : paymentList) {
-
-            tableView.getItems().add(payment);
-        }
-    }
-
-    public boolean isDuplicateTransaction(String transactionReference) {
-
-        for (RegulatoryFeePaymentRecord payment : paymentList) {
-
-            if (payment.getTransactionReference().equals(transactionReference)) {
-
-                return true;
-            }
-        }
-
-        return false;
     }
 
     @javafx.fxml.FXML
@@ -191,7 +119,6 @@ public class RegulatoryFeePaymentRecordViewController
         transactionReferenceTextField.clear();
         paymentDateDatePicker.setValue(null);
         remarksTextArea.clear();
-
         outputLabel.clear();
     }
 
@@ -202,8 +129,12 @@ public class RegulatoryFeePaymentRecordViewController
         String feeType = feeTypeComboBox.getValue();
         String amount = amountPaidTextField.getText();
         String paymentMethod = paymentMethodComboBox.getValue();
-        String transactionReference = transactionReferenceTextField.getText();
+
+        String transactionReference =
+                transactionReferenceTextField.getText();
+
         LocalDate paymentDate = paymentDateDatePicker.getValue();
+
         String remarks = remarksTextArea.getText();
 
         if (operatorName.isEmpty()
@@ -214,7 +145,9 @@ public class RegulatoryFeePaymentRecordViewController
                 || paymentDate == null
                 || remarks.isEmpty()) {
 
-            outputLabel.setText("Please complete all required information.");
+            outputLabel.setText(
+                    "Please complete all required information."
+            );
             return;
         }
 
@@ -224,34 +157,52 @@ public class RegulatoryFeePaymentRecordViewController
 
             amountPaid = Integer.parseInt(amount);
         }
-        catch (NumberFormatException e) {
+        catch (Exception e) {
 
-            outputLabel.setText("Please enter a valid payment amount.");
+            outputLabel.setText(
+                    "Please enter a valid payment amount."
+            );
             return;
         }
 
         if (amountPaid <= 0) {
 
-            outputLabel.setText("Payment amount must be positive.");
+            outputLabel.setText(
+                    "Payment amount must be positive."
+            );
             return;
         }
 
-        if (LocalDate.now().isBefore(paymentDate)) {
+        if (paymentDate.isAfter(LocalDate.now())) {
 
-            outputLabel.setText("Payment date cannot be in the future.");
+            outputLabel.setText(
+                    "Payment date cannot be in the future."
+            );
             return;
         }
 
-        if (!fileLoaded) {
+        try {
 
-            outputLabel.setText("Previous payment records could not be loaded.");
+            paymentList = loadPaymentRecords();
+        }
+        catch (IOException e) {
+
+            outputLabel.setText(
+                    "Unable to load previous payment records."
+            );
             return;
         }
 
-        if (isDuplicateTransaction(transactionReference)) {
+        for (RegulatoryFeePaymentRecord payment : paymentList) {
 
-            outputLabel.setText("Transaction reference already exists.");
-            return;
+            if (payment.getTransactionReference()
+                    .equals(transactionReference)) {
+
+                outputLabel.setText(
+                        "Transaction reference already exists."
+                );
+                return;
+            }
         }
 
         RegulatoryFeePaymentRecord payment =
@@ -267,10 +218,11 @@ public class RegulatoryFeePaymentRecordViewController
 
         try {
 
-            File f = new File("RegulatoryFeePaymentRecord.bin");
+            File f;
+            FileOutputStream fos;
+            ObjectOutputStream oos;
 
-            FileOutputStream fos = null;
-            ObjectOutputStream oos = null;
+            f = new File("RegulatoryFeePaymentRecord.bin");
 
             if (f.exists()) {
 
@@ -290,13 +242,65 @@ public class RegulatoryFeePaymentRecordViewController
 
             showPaymentRecords();
 
-            outputLabel.setText("Payment Record Submitted Successfully.");
+            outputLabel.setText(
+                    "Payment Record Submitted Successfully."
+            );
         }
         catch (Exception e) {
 
-            fileLoaded = false;
+            outputLabel.setText(
+                    "Payment Record Submission Failed."
+            );
+        }
+    }
 
-            outputLabel.setText("Payment Record Submission Failed.");
+    public ArrayList<RegulatoryFeePaymentRecord> loadPaymentRecords()
+            throws IOException {
+
+        File f;
+        FileInputStream fis;
+        ObjectInputStream ois;
+        RegulatoryFeePaymentRecord payment;
+
+        ArrayList<RegulatoryFeePaymentRecord> records =
+                new ArrayList<>();
+
+        f = new File("RegulatoryFeePaymentRecord.bin");
+
+        if (!f.exists()) {
+
+            return records;
+        }
+
+        fis = new FileInputStream(f);
+        ois = new ObjectInputStream(fis);
+
+        try {
+
+            while (true) {
+
+                payment =
+                        (RegulatoryFeePaymentRecord) ois.readObject();
+
+                records.add(payment);
+            }
+        }
+        catch (Exception e) {
+
+        }
+
+        ois.close();
+
+        return records;
+    }
+
+    public void showPaymentRecords() {
+
+        tableView.getItems().clear();
+
+        for (RegulatoryFeePaymentRecord payment : paymentList) {
+
+            tableView.getItems().add(payment);
         }
     }
 
@@ -305,21 +309,12 @@ public class RegulatoryFeePaymentRecordViewController
 
         try {
 
-            FXMLLoader myFxmlLoader = new FXMLLoader(
-                    BushraApplication.class.getResource(
-                            "/org/main/btrc_simulating_website_project/Farah_Bushra_2520877/TelecomOperatorRepresentativeView/TelecomOperatorRepresentiveView.fxml"
-                    )
+            Helper.newWindow(
+                    "/org/main/btrc_simulating_website_project/Farah_Bushra_2520877/TelecomOperatorRepresentativeView/TelecomOperatorRepresentiveView.fxml",
+                    "Telecom Operator Representative Dashboard"
             );
-
-            Scene nextScene = new Scene(myFxmlLoader.load());
-
-            Stage currentStage = (Stage)((Node) actionEvent.getSource()).getScene().getWindow();
-
-            currentStage.setScene(nextScene);
-            currentStage.setTitle("Telecom Operator Representative Dashboard");
-            currentStage.show();
         }
-        catch (Exception e) {
+        catch (IOException e) {
 
             outputLabel.setText("Unable to open dashboard.");
         }

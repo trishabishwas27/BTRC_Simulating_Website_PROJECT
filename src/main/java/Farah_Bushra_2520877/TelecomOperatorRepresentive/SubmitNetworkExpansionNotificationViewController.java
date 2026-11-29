@@ -1,18 +1,13 @@
-
 package Farah_Bushra_2520877.TelecomOperatorRepresentive;
 
-import Farah_Bushra_2520877.BushraApplication;
+import Farah_Bushra_2520877.Helper;
 import Farah_Bushra_2520877.CitizenServiceUser.AppendableObjectOutputStream;
 
 import javafx.event.ActionEvent;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
-import javafx.scene.Scene;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
-import javafx.stage.Stage;
 
 import java.io.*;
 import java.time.LocalDate;
@@ -37,15 +32,11 @@ public class SubmitNetworkExpansionNotificationViewController
     @javafx.fxml.FXML
     private TextField notificationStatusTextField;
 
-    private ArrayList<SubmitNetworkExpansionNotification> notificationList;
-
-    private boolean fileLoaded;
+    private ArrayList<SubmitNetworkExpansionNotification> notificationList =
+            new ArrayList<>();
 
     @javafx.fxml.FXML
     public void initialize() {
-
-        notificationList =
-                new ArrayList<SubmitNetworkExpansionNotification>();
 
         expansionTypeComboBox.getItems().addAll(
                 "Coverage Expansion",
@@ -54,68 +45,18 @@ public class SubmitNetworkExpansionNotificationViewController
                 "New Tower Installation"
         );
 
-        notificationIdTextField.setEditable(false);
-        notificationStatusTextField.setEditable(false);
-        outputLabel.setEditable(false);
-
         notificationIdTextField.setText("Not Generated");
         notificationStatusTextField.setText("Not Submitted");
 
-        loadNotifications();
-    }
-
-    public void loadNotifications() {
-
-        notificationList.clear();
-
-        File f = new File("NetworkExpansionNotification.bin");
-
-        fileLoaded = false;
-
-        if (!f.exists()) {
-
-            fileLoaded = true;
-            return;
-        }
-
-        FileInputStream fis = null;
-        ObjectInputStream ois = null;
-
         try {
 
-            fis = new FileInputStream(f);
-            ois = new ObjectInputStream(fis);
-
-            while (true) {
-
-                notificationList.add(
-                        (SubmitNetworkExpansionNotification)
-                                ois.readObject()
-                );
-            }
+            notificationList = loadNotifications();
         }
-        catch (EOFException e) {
+        catch (IOException e) {
 
-            if (ois != null) {
-                fileLoaded = true;
-            }
-        }
-        catch (Exception e) {
-
-            outputLabel.setText("Unable to load previous notifications.");
-        }
-
-        try {
-
-            if (ois != null) {
-                ois.close();
-            }
-            else if (fis != null) {
-                fis.close();
-            }
-        }
-        catch (Exception e) {
-
+            outputLabel.setText(
+                    "Unable to load previous notifications."
+            );
         }
     }
 
@@ -125,8 +66,12 @@ public class SubmitNetworkExpansionNotificationViewController
         String area = expansionAreaTextField.getText();
         String type = expansionTypeComboBox.getValue();
         String towers = numberOfNewTowersTextField.getText();
-        LocalDate date = expectedStartingDateDatePicker.getValue();
-        String description = expansionDescriptionTextArea.getText();
+
+        LocalDate date =
+                expectedStartingDateDatePicker.getValue();
+
+        String description =
+                expansionDescriptionTextArea.getText();
 
         if (area.isEmpty()
                 || type == null
@@ -134,7 +79,9 @@ public class SubmitNetworkExpansionNotificationViewController
                 || date == null
                 || description.isEmpty()) {
 
-            outputLabel.setText("Please complete all required information.");
+            outputLabel.setText(
+                    "Please complete all required information."
+            );
             return;
         }
 
@@ -144,32 +91,44 @@ public class SubmitNetworkExpansionNotificationViewController
 
             numberOfTowers = Integer.parseInt(towers);
         }
-        catch (NumberFormatException e) {
+        catch (Exception e) {
 
-            outputLabel.setText("Please enter a valid whole number of towers.");
+            outputLabel.setText(
+                    "Please enter a valid whole number of towers."
+            );
             return;
         }
 
         if (numberOfTowers < 0) {
 
-            outputLabel.setText("Number of towers cannot be negative.");
+            outputLabel.setText(
+                    "Number of towers cannot be negative."
+            );
             return;
         }
 
         if (date.isBefore(LocalDate.now())) {
 
-            outputLabel.setText("Expected starting date cannot be in the past.");
+            outputLabel.setText(
+                    "Expected starting date cannot be in the past."
+            );
             return;
         }
 
-        if (!fileLoaded) {
+        try {
 
-            outputLabel.setText("Previous notifications could not be loaded.");
+            notificationList = loadNotifications();
+        }
+        catch (IOException e) {
+
+            outputLabel.setText(
+                    "Unable to load previous notifications."
+            );
             return;
         }
 
         String notificationId =
-                Integer.toString(notificationList.size() + 1);
+                "" + (notificationList.size() + 1);
 
         String notificationStatus = "Submitted";
 
@@ -186,10 +145,11 @@ public class SubmitNetworkExpansionNotificationViewController
 
         try {
 
-            File f = new File("NetworkExpansionNotification.bin");
+            File f;
+            FileOutputStream fos;
+            ObjectOutputStream oos;
 
-            FileOutputStream fos = null;
-            ObjectOutputStream oos = null;
+            f = new File("NetworkExpansionNotification.bin");
 
             if (f.exists()) {
 
@@ -208,7 +168,10 @@ public class SubmitNetworkExpansionNotificationViewController
             notificationList.add(n);
 
             notificationIdTextField.setText(notificationId);
-            notificationStatusTextField.setText(notificationStatus);
+
+            notificationStatusTextField.setText(
+                    notificationStatus
+            );
 
             outputLabel.setText(
                     "Network Expansion Notification Submitted Successfully."
@@ -216,10 +179,50 @@ public class SubmitNetworkExpansionNotificationViewController
         }
         catch (Exception e) {
 
-            fileLoaded = false;
-
-            outputLabel.setText("Notification submission failed.");
+            outputLabel.setText(
+                    "Notification submission failed."
+            );
         }
+    }
+
+    public ArrayList<SubmitNetworkExpansionNotification> loadNotifications()
+            throws IOException {
+
+        File f;
+        FileInputStream fis;
+        ObjectInputStream ois;
+        SubmitNetworkExpansionNotification n;
+
+        ArrayList<SubmitNetworkExpansionNotification> records =
+                new ArrayList<>();
+
+        f = new File("NetworkExpansionNotification.bin");
+
+        if (!f.exists()) {
+
+            return records;
+        }
+
+        fis = new FileInputStream(f);
+        ois = new ObjectInputStream(fis);
+
+        try {
+
+            while (true) {
+
+                n = (SubmitNetworkExpansionNotification)
+                        ois.readObject();
+
+                records.add(n);
+            }
+        }
+        catch (Exception e) {
+
+        }
+
+        ois.close();
+
+        return records;
     }
 
     @javafx.fxml.FXML
@@ -227,21 +230,12 @@ public class SubmitNetworkExpansionNotificationViewController
 
         try {
 
-            FXMLLoader myFxmlLoader = new FXMLLoader(
-                    BushraApplication.class.getResource(
-                            "/org/main/btrc_simulating_website_project/Farah_Bushra_2520877/TelecomOperatorRepresentativeView/TelecomOperatorRepresentiveView.fxml"
-                    )
+            Helper.newWindow(
+                    "/org/main/btrc_simulating_website_project/Farah_Bushra_2520877/TelecomOperatorRepresentativeView/TelecomOperatorRepresentiveView.fxml",
+                    "Telecom Operator Representative Dashboard"
             );
-
-            Scene nextScene = new Scene(myFxmlLoader.load());
-
-            Stage currentStage = (Stage)((Node) actionEvent.getSource()).getScene().getWindow();
-
-            currentStage.setScene(nextScene);
-            currentStage.setTitle("Telecom Operator Representative Dashboard");
-            currentStage.show();
         }
-        catch (Exception e) {
+        catch (IOException e) {
 
             outputLabel.setText("Unable to open dashboard.");
         }

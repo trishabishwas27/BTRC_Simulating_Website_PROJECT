@@ -1,14 +1,9 @@
-
 package Farah_Bushra_2520877.CitizenServiceUser;
 
-import Farah_Bushra_2520877.BushraApplication;
+import Farah_Bushra_2520877.Helper;
 import javafx.event.ActionEvent;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
-import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
-import javafx.stage.Stage;
 
 import java.io.*;
 import java.time.LocalDate;
@@ -48,19 +43,19 @@ public class CallDropReportingViewController
     private ComboBox<String> filterOperatorComboBox;
 
     private ArrayList<CallDropReporting> callDropList =
-            new ArrayList<CallDropReporting>();
+            new ArrayList<>();
 
     @javafx.fxml.FXML
     public void initialize() {
 
         operatorNameComboBox.getItems().addAll(
-                "Banglalink", "Grameenphone", "Robi",
-                "Airtel", "Teletalk"
+                "Banglalink", "Grameenphone",
+                "Robi", "Airtel", "Teletalk"
         );
 
         filterOperatorComboBox.getItems().addAll(
-                "Banglalink", "Grameenphone", "Robi",
-                "Airtel", "Teletalk"
+                "Banglalink", "Grameenphone",
+                "Robi", "Airtel", "Teletalk"
         );
 
         operatorNameTableCol.setCellValueFactory(
@@ -87,10 +82,18 @@ public class CallDropReportingViewController
                 new PropertyValueFactory<>("remarks")
         );
 
-        loadCallDropReports();
+        try {
 
-        for (CallDropReporting report : callDropList) {
-            TableViewCallDropReport.getItems().add(report);
+            callDropList = loadCallDropReports();
+
+            for (CallDropReporting report : callDropList) {
+
+                TableViewCallDropReport.getItems().add(report);
+            }
+        }
+        catch (IOException e) {
+
+            outputLabel.setText("Unable to load reports.");
         }
     }
 
@@ -116,36 +119,14 @@ public class CallDropReportingViewController
         String remarks = remarksTextArea.getText();
         LocalDate callDropDate = callDropDateDatePicker.getValue();
 
-        if (operatorName == null || mobileNumber.isEmpty()
+        if (operatorName == null
+                || mobileNumber.isEmpty()
                 || callDropTime.isEmpty()
                 || callDropDate == null
                 || location.isEmpty()
                 || remarks.isEmpty()) {
 
             outputLabel.setText("Please complete all information.");
-            return;
-        }
-
-        if (mobileNumber.length() != 11
-                || !mobileNumber.startsWith("01")) {
-
-            outputLabel.setText("Mobile number must have 11 digits and start with 01.");
-            return;
-        }
-
-        for (int i = 0; i < mobileNumber.length(); i++) {
-
-            if (mobileNumber.charAt(i) < '0'
-                    || mobileNumber.charAt(i) > '9') {
-
-                outputLabel.setText("Mobile number must contain digits only.");
-                return;
-            }
-        }
-
-        if (callDropDate.isAfter(LocalDate.now())) {
-
-            outputLabel.setText("Call drop date cannot be in the future.");
             return;
         }
 
@@ -160,10 +141,11 @@ public class CallDropReportingViewController
 
         try {
 
-            File f = new File("CallDropReport.bin");
+            File f;
+            FileOutputStream fos;
+            ObjectOutputStream oos;
 
-            FileOutputStream fos = null;
-            ObjectOutputStream oos = null;
+            f = new File("CallDropReport.bin");
 
             if (f.exists()) {
 
@@ -184,16 +166,21 @@ public class CallDropReportingViewController
             TableViewCallDropReport.getItems().clear();
 
             for (CallDropReporting r : callDropList) {
+
                 TableViewCallDropReport.getItems().add(r);
             }
 
             filterOperatorComboBox.setValue(null);
 
-            outputLabel.setText("Call Drop Report Submitted Successfully.");
+            outputLabel.setText(
+                    "Call Drop Report Submitted Successfully."
+            );
         }
         catch (Exception e) {
 
-            outputLabel.setText("Call Drop Report Submission Failed.");
+            outputLabel.setText(
+                    "Call Drop Report Submission Failed."
+            );
         }
     }
 
@@ -219,7 +206,7 @@ public class CallDropReportingViewController
 
         if (operatorName == null) {
 
-            outputLabel.setText("Please select an operator to filter.");
+            outputLabel.setText("Please select an operator.");
             return;
         }
 
@@ -235,44 +222,51 @@ public class CallDropReportingViewController
 
         if (TableViewCallDropReport.getItems().isEmpty()) {
 
-            outputLabel.setText("No matching call drop reports found.");
+            outputLabel.setText("No matching reports found.");
         }
         else {
 
-            outputLabel.setText("Filtered Call Drop Reports Displayed.");
+            outputLabel.setText("Filtered Reports Displayed.");
         }
     }
 
-    public void loadCallDropReports() {
+    public ArrayList<CallDropReporting> loadCallDropReports()
+            throws IOException {
 
-        FileInputStream fis = null;
-        ObjectInputStream ois = null;
+        File f;
+        FileInputStream fis;
+        ObjectInputStream ois;
+        CallDropReporting report;
+
+        ArrayList<CallDropReporting> reportList =
+                new ArrayList<>();
+
+        f = new File("CallDropReport.bin");
+
+        if (!f.exists()) {
+
+            return reportList;
+        }
+
+        fis = new FileInputStream(f);
+        ois = new ObjectInputStream(fis);
 
         try {
 
-            fis = new FileInputStream("CallDropReport.bin");
-            ois = new ObjectInputStream(fis);
-
-            if (!callDropList.isEmpty()) {
-                callDropList.clear();
-            }
-
             while (true) {
 
-                callDropList.add(
-                        (CallDropReporting) ois.readObject()
-                );
+                report = (CallDropReporting) ois.readObject();
+
+                reportList.add(report);
             }
         }
         catch (Exception e) {
 
-            try {
-                ois.close();
-            }
-            catch (Exception e2) {
-
-            }
         }
+
+        ois.close();
+
+        return reportList;
     }
 
     @javafx.fxml.FXML
@@ -280,21 +274,12 @@ public class CallDropReportingViewController
 
         try {
 
-            FXMLLoader myFxmlLoader = new FXMLLoader(
-                    BushraApplication.class.getResource(
-                            "/org/main/btrc_simulating_website_project/Farah_Bushra_2520877/CitizenServiceUserView/CitizenServiceUserView.fxml"
-                    )
+            Helper.newWindow(
+                    "/org/main/btrc_simulating_website_project/Farah_Bushra_2520877/CitizenServiceUserView/CitizenServiceUserView.fxml",
+                    "Citizen Service User Dashboard"
             );
-
-            Scene nextScene = new Scene(myFxmlLoader.load());
-
-            Stage currentStage = (Stage)((Node) actionEvent.getSource()).getScene().getWindow();
-
-            currentStage.setScene(nextScene);
-            currentStage.setTitle("Citizen Service User Dashboard");
-            currentStage.show();
         }
-        catch (Exception e) {
+        catch (IOException e) {
 
             outputLabel.setText("Unable to open dashboard.");
         }

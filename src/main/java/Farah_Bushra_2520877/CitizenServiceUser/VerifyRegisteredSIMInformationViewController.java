@@ -1,29 +1,16 @@
-
 package Farah_Bushra_2520877.CitizenServiceUser;
 
-import Farah_Bushra_2520877.BushraApplication;
+import Farah_Bushra_2520877.Helper;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
-import javafx.scene.Scene;
-
-
-import Farah_Bushra_2520877.BushraApplication;
-import javafx.event.ActionEvent;
-import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
-import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
-import javafx.stage.Stage;
 
 import java.io.*;
 import java.util.ArrayList;
 
-public class VerifyRegisteredSIMInformationViewController {
-
+public class VerifyRegisteredSIMInformationViewController
+{
     @FXML
     private TextField reportIdTextField;
     @FXML
@@ -47,23 +34,28 @@ public class VerifyRegisteredSIMInformationViewController {
     @FXML
     private TableColumn<VerifyRegisteredSIMInformation, String> reportStatusTableCol;
 
-    private ArrayList<VerifyRegisteredSIMInformation> simList = new ArrayList<>();
-    private ArrayList<VerifyRegisteredSIMInformation> reportList = new ArrayList<>();
+    private ArrayList<VerifyRegisteredSIMInformation> simList =
+            new ArrayList<>();
+
+    private ArrayList<VerifyRegisteredSIMInformation> reportList =
+            new ArrayList<>();
 
     private String checkedNid;
 
     @FXML
     public void initialize() {
-        mobileNumberComboBox.getItems().addAll("01712345678","01812345678");
 
         mobileNoTableCol.setCellValueFactory(
-                new PropertyValueFactory<>("mobileNumber"));
+                new PropertyValueFactory<>("mobileNumber")
+        );
 
         operatorNameTableCol.setCellValueFactory(
-                new PropertyValueFactory<>("operatorName"));
+                new PropertyValueFactory<>("operatorName")
+        );
 
         reportStatusTableCol.setCellValueFactory(
-                new PropertyValueFactory<>("reportStatus"));
+                new PropertyValueFactory<>("reportStatus")
+        );
 
         simList.add(new VerifyRegisteredSIMInformation(
                 "1234567890123",
@@ -83,38 +75,9 @@ public class VerifyRegisteredSIMInformationViewController {
                 "Not Reported"
         ));
 
-        loadReports();
-    }
-
-    public void loadReports() {
-
-        File f = new File("SIMReport.bin");
-
-        if (!f.exists()) {
-            return;
-        }
-
-        reportList.clear();
-
         try {
-            FileInputStream fis = new FileInputStream(f);
-            ObjectInputStream ois = new ObjectInputStream(fis);
 
-            try {
-                while (true) {
-
-                    VerifyRegisteredSIMInformation report =
-                            (VerifyRegisteredSIMInformation) ois.readObject();
-
-                    reportList.add(report);
-                }
-            }
-            catch (EOFException e) {
-                // End of file
-            }
-            finally {
-                ois.close();
-            }
+            reportList = loadReports();
 
             for (VerifyRegisteredSIMInformation report : reportList) {
 
@@ -128,7 +91,8 @@ public class VerifyRegisteredSIMInformationViewController {
                 }
             }
         }
-        catch (Exception e) {
+        catch (IOException e) {
+
             outputLabel.setText("Unable to load saved reports.");
         }
     }
@@ -140,6 +104,7 @@ public class VerifyRegisteredSIMInformationViewController {
 
         tableViewSim.getItems().clear();
         mobileNumberComboBox.getItems().clear();
+        mobileNumberComboBox.setValue(null);
 
         operatorNameTextField.clear();
         reportIdTextField.clear();
@@ -149,6 +114,7 @@ public class VerifyRegisteredSIMInformationViewController {
         String nid = nidNumberTextField.getText();
 
         if (nid.isEmpty()) {
+
             outputLabel.setText("Please enter NID number.");
             return;
         }
@@ -159,14 +125,6 @@ public class VerifyRegisteredSIMInformationViewController {
 
             outputLabel.setText("NID must contain 10, 13 or 17 digits.");
             return;
-        }
-
-        for (int i = 0; i < nid.length(); i++) {
-
-            if (!Character.isDigit(nid.charAt(i))) {
-                outputLabel.setText("NID must contain digits only.");
-                return;
-            }
         }
 
         for (VerifyRegisteredSIMInformation sim : simList) {
@@ -186,6 +144,7 @@ public class VerifyRegisteredSIMInformationViewController {
             outputLabel.setText("No SIM information found.");
         }
         else {
+
             checkedNid = nid;
             outputLabel.setText("SIM information found.");
         }
@@ -221,8 +180,7 @@ public class VerifyRegisteredSIMInformationViewController {
             if (sim.getNidNumber().equals(nid)
                     && sim.getMobileNumber().equals(mobileNumber)) {
 
-                String reportId =
-                        Integer.toString(reportList.size() + 1);
+                String reportId = "" + (reportList.size() + 1);
 
                 VerifyRegisteredSIMInformation report =
                         new VerifyRegisteredSIMInformation(
@@ -236,10 +194,11 @@ public class VerifyRegisteredSIMInformationViewController {
 
                 try {
 
-                    File f = new File("SIMReport.bin");
+                    File f;
+                    FileOutputStream fos;
+                    ObjectOutputStream oos;
 
-                    FileOutputStream fos = null;
-                    ObjectOutputStream oos = null;
+                    f = new File("SIMReport.bin");
 
                     if (f.exists() && f.length() > 0) {
 
@@ -259,17 +218,26 @@ public class VerifyRegisteredSIMInformationViewController {
 
                     sim.setReportStatus("Submitted");
 
-                    tableViewSim.refresh();
+                    tableViewSim.getItems().clear();
+
+                    for (VerifyRegisteredSIMInformation s : simList) {
+
+                        if (s.getNidNumber().equals(nid)) {
+
+                            tableViewSim.getItems().add(s);
+                        }
+                    }
 
                     operatorNameTextField.setText(
-                            sim.getOperatorName());
+                            sim.getOperatorName()
+                    );
 
                     reportIdTextField.setText(reportId);
-
                     reportStatusTextField.setText("Submitted");
 
                     outputLabel.setText(
-                            "Report Submitted Successfully");
+                            "Report Submitted Successfully"
+                    );
 
                     reportReasonTextArea.clear();
                 }
@@ -285,30 +253,57 @@ public class VerifyRegisteredSIMInformationViewController {
         outputLabel.setText("SIM information not found.");
     }
 
+    public ArrayList<VerifyRegisteredSIMInformation> loadReports()
+            throws IOException {
+
+        File f;
+        FileInputStream fis;
+        ObjectInputStream ois;
+        VerifyRegisteredSIMInformation report;
+
+        ArrayList<VerifyRegisteredSIMInformation> reports =
+                new ArrayList<>();
+
+        f = new File("SIMReport.bin");
+
+        if (!f.exists() || f.length() == 0) {
+
+            return reports;
+        }
+
+        fis = new FileInputStream(f);
+        ois = new ObjectInputStream(fis);
+
+        try {
+
+            while (true) {
+
+                report =
+                        (VerifyRegisteredSIMInformation) ois.readObject();
+
+                reports.add(report);
+            }
+        }
+        catch (Exception e) {
+
+        }
+
+        ois.close();
+
+        return reports;
+    }
+
     @FXML
     public void BackToDashboardOnAction(ActionEvent actionEvent) {
 
         try {
 
-            FXMLLoader myFxmlLoader = new FXMLLoader(
-                    BushraApplication.class.getResource(
-                            "/org/main/btrc_simulating_website_project/Farah_Bushra_2520877/CitizenServiceUserView/CitizenServiceUserView.fxml"
-                    )
+            Helper.newWindow(
+                    "/org/main/btrc_simulating_website_project/Farah_Bushra_2520877/CitizenServiceUserView/CitizenServiceUserView.fxml",
+                    "Citizen Service User Dashboard"
             );
-
-            Scene nextScene = new Scene(myFxmlLoader.load());
-
-            Stage currentStage =
-                    (Stage)((Node) actionEvent.getSource())
-                            .getScene().getWindow();
-
-            currentStage.setScene(nextScene);
-
-            currentStage.setTitle("Citizen Service User Dashboard");
-
-            currentStage.show();
         }
-        catch (Exception e) {
+        catch (IOException e) {
 
             outputLabel.setText("Unable to open dashboard.");
         }

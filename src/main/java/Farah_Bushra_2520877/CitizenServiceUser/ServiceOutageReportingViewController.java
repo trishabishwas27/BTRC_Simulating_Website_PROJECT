@@ -1,16 +1,11 @@
-
 package Farah_Bushra_2520877.CitizenServiceUser;
 
-import Farah_Bushra_2520877.BushraApplication;
+import Farah_Bushra_2520877.Helper;
 import javafx.event.ActionEvent;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
-import javafx.scene.Scene;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
-import javafx.stage.Stage;
 
 import java.io.*;
 import java.time.LocalDate;
@@ -68,19 +63,14 @@ public class ServiceOutageReportingViewController
         String outageDescription = outageDescriptionTextArea.getText();
         LocalDate outageStartDate = outageStartDateDatePicker.getValue();
 
-        if (operatorName == null || serviceType == null
+        if (operatorName == null
+                || serviceType == null
                 || outageStartTime.isEmpty()
                 || location.isEmpty()
                 || outageDescription.isEmpty()
                 || outageStartDate == null) {
 
             outputLabel.setText("Please complete all information.");
-            return;
-        }
-
-        if (LocalDate.now().isBefore(outageStartDate)) {
-
-            outputLabel.setText("Outage start date cannot be in the future.");
             return;
         }
 
@@ -95,10 +85,11 @@ public class ServiceOutageReportingViewController
 
         try {
 
-            File f = new File("ServiceOutageReport.bin");
+            File f;
+            FileOutputStream fos;
+            ObjectOutputStream oos;
 
-            FileOutputStream fos = null;
-            ObjectOutputStream oos = null;
+            f = new File("ServiceOutageReport.bin");
 
             if (f.exists()) {
 
@@ -114,11 +105,15 @@ public class ServiceOutageReportingViewController
             oos.writeObject(report);
             oos.close();
 
-            outputLabel.setText("Service Outage Report Submitted Successfully.");
+            outputLabel.setText(
+                    "Service Outage Report Submitted Successfully."
+            );
         }
         catch (Exception e) {
 
-            outputLabel.setText("Service Outage Report Submission Failed.");
+            outputLabel.setText(
+                    "Service Outage Report Submission Failed."
+            );
         }
     }
 
@@ -127,21 +122,12 @@ public class ServiceOutageReportingViewController
 
         try {
 
-            FXMLLoader myFxmlLoader = new FXMLLoader(
-                    BushraApplication.class.getResource(
-                            "/org/main/btrc_simulating_website_project/Farah_Bushra_2520877/CitizenServiceUserView/CitizenServiceUserView.fxml"
-                    )
+            Helper.newWindow(
+                    "/org/main/btrc_simulating_website_project/Farah_Bushra_2520877/CitizenServiceUserView/CitizenServiceUserView.fxml",
+                    "Citizen Service User Dashboard"
             );
-
-            Scene nextScene = new Scene(myFxmlLoader.load());
-
-            Stage currentStage = (Stage)((Node) actionEvent.getSource()).getScene().getWindow();
-
-            currentStage.setScene(nextScene);
-            currentStage.setTitle("Citizen Service User Dashboard");
-            currentStage.show();
         }
-        catch (Exception e) {
+        catch (IOException e) {
 
             outputLabel.setText("Unable to open dashboard.");
         }

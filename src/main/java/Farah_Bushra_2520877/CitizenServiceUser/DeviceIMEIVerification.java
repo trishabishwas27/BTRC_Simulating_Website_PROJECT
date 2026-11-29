@@ -67,12 +67,8 @@ public class DeviceIMEIVerification implements Serializable {
             return false;
         }
 
-        for (int i = 0; i < imei.length(); i++) {
 
-            if (imei.charAt(i) < '0' || imei.charAt(i) > '9') {
-                return false;
-            }
-        }
+
 
         return true;
     }

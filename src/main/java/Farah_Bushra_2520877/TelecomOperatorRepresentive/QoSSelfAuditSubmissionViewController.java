@@ -1,18 +1,13 @@
-
 package Farah_Bushra_2520877.TelecomOperatorRepresentive;
 
-import Farah_Bushra_2520877.BushraApplication;
+import Farah_Bushra_2520877.Helper;
 import Farah_Bushra_2520877.CitizenServiceUser.AppendableObjectOutputStream;
 
 import javafx.event.ActionEvent;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
-import javafx.scene.Scene;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
-import javafx.stage.Stage;
 
 import java.io.*;
 import java.time.LocalDate;
@@ -59,24 +54,8 @@ public class QoSSelfAuditSubmissionViewController
         );
 
         TechnologyComboBox.getItems().addAll(
-                "2G",
-                "3G",
-                "4G",
-                "5G"
+                "2G", "3G", "4G", "5G"
         );
-
-        outputLabel.setEditable(false);
-    }
-
-    public boolean isValidNumber(float value) {
-
-        return value >= 0
-                && value < Float.POSITIVE_INFINITY;
-    }
-
-    public boolean isValidNumber(float value, float maximum) {
-
-        return value >= 0 && value <= maximum;
     }
 
     @javafx.fxml.FXML
@@ -137,25 +116,9 @@ public class QoSSelfAuditSubmissionViewController
                 || correctiveAction.isEmpty()
                 || submissionDate == null) {
 
-            outputLabel.setText("Please complete all required information.");
-            return;
-        }
-
-        if (auditEndDate.isBefore(auditStartDate)) {
-
-            outputLabel.setText("Audit end date cannot be before start date.");
-            return;
-        }
-
-        if (submissionDate.isBefore(auditEndDate)) {
-
-            outputLabel.setText("Submission date cannot be before audit end date.");
-            return;
-        }
-
-        if (LocalDate.now().isBefore(submissionDate)) {
-
-            outputLabel.setText("Submission date cannot be in the future.");
+            outputLabel.setText(
+                    "Please complete all required information."
+            );
             return;
         }
 
@@ -177,17 +140,23 @@ public class QoSSelfAuditSubmissionViewController
             return;
         }
 
-        if (!isValidNumber(callSetupSuccessRate, 100)
-                || !isValidNumber(callDropRate, 100)) {
+        if (!(callSetupSuccessRate >= 0
+                && callSetupSuccessRate <= 100
+                && callDropRate >= 0
+                && callDropRate <= 100)) {
 
-            outputLabel.setText("Percentage must be between 0 and 100.");
+            outputLabel.setText(
+                    "Percentage must be between 0 and 100."
+            );
             return;
         }
 
-        if (!isValidNumber(averageDataSpeed)
-                || !isValidNumber(averageLatency)) {
+        if (!(averageDataSpeed >= 0
+                && averageLatency >= 0)) {
 
-            outputLabel.setText("Data speed and latency must be valid non-negative numbers.");
+            outputLabel.setText(
+                    "Data speed and latency cannot be negative."
+            );
             return;
         }
 
@@ -210,10 +179,11 @@ public class QoSSelfAuditSubmissionViewController
 
         try {
 
-            File f = new File("QoSSelfAuditSubmission.bin");
+            File f;
+            FileOutputStream fos;
+            ObjectOutputStream oos;
 
-            FileOutputStream fos = null;
-            ObjectOutputStream oos = null;
+            f = new File("QoSSelfAuditSubmission.bin");
 
             if (f.exists()) {
 
@@ -235,7 +205,9 @@ public class QoSSelfAuditSubmissionViewController
         }
         catch (Exception e) {
 
-            outputLabel.setText("QoS Self-Audit Submission Failed.");
+            outputLabel.setText(
+                    "QoS Self-Audit Submission Failed."
+            );
         }
     }
 
@@ -244,21 +216,12 @@ public class QoSSelfAuditSubmissionViewController
 
         try {
 
-            FXMLLoader myFxmlLoader = new FXMLLoader(
-                    BushraApplication.class.getResource(
-                            "/org/main/btrc_simulating_website_project/Farah_Bushra_2520877/TelecomOperatorRepresentativeView/TelecomOperatorRepresentiveView.fxml"
-                    )
+            Helper.newWindow(
+                    "/org/main/btrc_simulating_website_project/Farah_Bushra_2520877/TelecomOperatorRepresentativeView/TelecomOperatorRepresentiveView.fxml",
+                    "Telecom Operator Representative Dashboard"
             );
-
-            Scene nextScene = new Scene(myFxmlLoader.load());
-
-            Stage currentStage = (Stage)((Node) actionEvent.getSource()).getScene().getWindow();
-
-            currentStage.setScene(nextScene);
-            currentStage.setTitle("Telecom Operator Representative Dashboard");
-            currentStage.show();
         }
-        catch (Exception e) {
+        catch (IOException e) {
 
             outputLabel.setText("Unable to open dashboard.");
         }

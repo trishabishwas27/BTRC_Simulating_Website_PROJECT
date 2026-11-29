@@ -1,16 +1,12 @@
 
 package Farah_Bushra_2520877.CitizenServiceUser;
 
-import Farah_Bushra_2520877.BushraApplication;
+import Farah_Bushra_2520877.Helper;
 import javafx.event.ActionEvent;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
-import javafx.scene.Scene;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
-import javafx.stage.Stage;
 
 import java.io.*;
 import java.time.LocalDate;
@@ -34,7 +30,7 @@ public class LicenseInformationInquiryViewController
     private Label outputLabel;
 
     private ArrayList<LicenseInformationInquiry> licenseList =
-            new ArrayList<LicenseInformationInquiry>();
+            new ArrayList<>();
 
     @javafx.fxml.FXML
     public void initialize() {
@@ -50,7 +46,15 @@ public class LicenseInformationInquiryViewController
         File f = new File("LicenseRegistry.bin");
 
         if (f.exists()) {
-            loadLicenses();
+
+            try {
+
+                licenseList = loadLicenses();
+            }
+            catch (IOException e) {
+
+                outputLabel.setText("Unable to load license records.");
+            }
         }
         else {
 
@@ -158,36 +162,38 @@ public class LicenseInformationInquiryViewController
         );
     }
 
-    public void loadLicenses() {
+    public ArrayList<LicenseInformationInquiry> loadLicenses()
+            throws IOException {
 
-        FileInputStream fis = null;
-        ObjectInputStream ois = null;
+        File f;
+        FileInputStream fis;
+        ObjectInputStream ois;
+        LicenseInformationInquiry license;
+
+        ArrayList<LicenseInformationInquiry> licenseRecords =
+                new ArrayList<>();
+
+        f = new File("LicenseRegistry.bin");
+
+        fis = new FileInputStream(f);
+        ois = new ObjectInputStream(fis);
 
         try {
 
-            fis = new FileInputStream("LicenseRegistry.bin");
-            ois = new ObjectInputStream(fis);
-
-            if (!licenseList.isEmpty()) {
-                licenseList.clear();
-            }
-
             while (true) {
 
-                licenseList.add(
-                        (LicenseInformationInquiry) ois.readObject()
-                );
+                license = (LicenseInformationInquiry) ois.readObject();
+
+                licenseRecords.add(license);
             }
         }
         catch (Exception e) {
 
-            try {
-                ois.close();
-            }
-            catch (Exception e2) {
-
-            }
         }
+
+        ois.close();
+
+        return licenseRecords;
     }
 
     @javafx.fxml.FXML
@@ -195,21 +201,12 @@ public class LicenseInformationInquiryViewController
 
         try {
 
-            FXMLLoader myFxmlLoader = new FXMLLoader(
-                    BushraApplication.class.getResource(
-                            "/org/main/btrc_simulating_website_project/Farah_Bushra_2520877/CitizenServiceUserView/CitizenServiceUserView.fxml"
-                    )
+            Helper.newWindow(
+                    "/org/main/btrc_simulating_website_project/Farah_Bushra_2520877/CitizenServiceUserView/CitizenServiceUserView.fxml",
+                    "Citizen Service User Dashboard"
             );
-
-            Scene nextScene = new Scene(myFxmlLoader.load());
-
-            Stage currentStage = (Stage)((Node) actionEvent.getSource()).getScene().getWindow();
-
-            currentStage.setScene(nextScene);
-            currentStage.setTitle("Citizen Service User Dashboard");
-            currentStage.show();
         }
-        catch (Exception e) {
+        catch (IOException e) {
 
             outputLabel.setText("Unable to open dashboard.");
         }

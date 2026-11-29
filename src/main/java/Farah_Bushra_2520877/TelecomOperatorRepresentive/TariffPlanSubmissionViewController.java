@@ -1,24 +1,20 @@
 
 package Farah_Bushra_2520877.TelecomOperatorRepresentive;
 
-import Farah_Bushra_2520877.BushraApplication;
+import Farah_Bushra_2520877.Helper;
 import Farah_Bushra_2520877.CitizenServiceUser.AppendableObjectOutputStream;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
-import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
-import javafx.stage.Stage;
 
 import java.io.*;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
-public class TariffPlanSubmissionViewController {
-
+public class TariffPlanSubmissionViewController
+{
     @FXML
     private ComboBox<String> serviceTypeComboBox;
     @FXML
@@ -39,7 +35,6 @@ public class TariffPlanSubmissionViewController {
     private TextField dataRateTextField;
     @FXML
     private TextField outputLabel;
-
     @FXML
     private TableColumn<TariffPlanSubmission, LocalDate> efffectiveTableCol;
     @FXML
@@ -75,75 +70,46 @@ public class TariffPlanSubmissionViewController {
                 "Postpaid"
         );
 
-        outputLabel.setEditable(false);
-
         operatorNameTableCol.setCellValueFactory(
-                new PropertyValueFactory<>("operatorName"));
+                new PropertyValueFactory<>("operatorName")
+        );
 
         tariffplanNameTableCol.setCellValueFactory(
-                new PropertyValueFactory<>("tariffPlanName"));
+                new PropertyValueFactory<>("tariffPlanName")
+        );
 
         serviceTypeTableCol.setCellValueFactory(
-                new PropertyValueFactory<>("serviceType"));
+                new PropertyValueFactory<>("serviceType")
+        );
 
         voiceRateTableCol.setCellValueFactory(
-                new PropertyValueFactory<>("voiceCallRate"));
+                new PropertyValueFactory<>("voiceCallRate")
+        );
 
         smsRateTableCol.setCellValueFactory(
-                new PropertyValueFactory<>("smsRate"));
+                new PropertyValueFactory<>("smsRate")
+        );
 
         dataRateTableCol.setCellValueFactory(
-                new PropertyValueFactory<>("dataRate"));
+                new PropertyValueFactory<>("dataRate")
+        );
 
         efffectiveTableCol.setCellValueFactory(
-                new PropertyValueFactory<>("effectiveDate"));
-
-        loadTariffPlans();
-        showTariffPlans();
-    }
-
-    public void loadTariffPlans() {
-
-        tariffList.clear();
-
-        File f = new File("TariffPlanSubmission.bin");
-
-        if (!f.exists() || f.length() == 0) {
-            return;
-        }
+                new PropertyValueFactory<>("effectiveDate")
+        );
 
         try {
 
-            FileInputStream fis = new FileInputStream(f);
-            ObjectInputStream ois = new ObjectInputStream(fis);
+            tariffList = loadTariffPlans();
 
-            try {
-
-                while (true) {
-
-                    TariffPlanSubmission plan =
-                            (TariffPlanSubmission) ois.readObject();
-
-                    tariffList.add(plan);
-                }
-            }
-            catch (EOFException e) {
-                // End of file
-            }
-            finally {
-                ois.close();
-            }
+            showTariffPlans();
         }
-        catch (Exception e) {
+        catch (IOException e) {
 
-            outputLabel.setText("Unable to load saved tariff plans.");
+            outputLabel.setText(
+                    "Unable to load saved tariff plans."
+            );
         }
-    }
-
-    public void showTariffPlans() {
-
-        tableViewTariff.getItems().clear();
-        tableViewTariff.getItems().addAll(tariffList);
     }
 
     @FXML
@@ -153,9 +119,11 @@ public class TariffPlanSubmissionViewController {
         tariffPlanNameTextField.clear();
         serviceTypeComboBox.setValue(null);
         planCategoryComboBox.setValue(null);
+
         voiceCallRateTextField.clear();
         smsRateTextField.clear();
         dataRateTextField.clear();
+
         effectiveDateDatePicker.setValue(null);
         planDescriptionTextArea.clear();
         outputLabel.clear();
@@ -173,8 +141,11 @@ public class TariffPlanSubmissionViewController {
         String sms = smsRateTextField.getText();
         String data = dataRateTextField.getText();
 
-        LocalDate effectiveDate = effectiveDateDatePicker.getValue();
-        String planDescription = planDescriptionTextArea.getText();
+        LocalDate effectiveDate =
+                effectiveDateDatePicker.getValue();
+
+        String planDescription =
+                planDescriptionTextArea.getText();
 
         if (operatorName.isEmpty()
                 || tariffPlanName.isEmpty()
@@ -187,7 +158,8 @@ public class TariffPlanSubmissionViewController {
                 || planDescription.isEmpty()) {
 
             outputLabel.setText(
-                    "Please complete all required information.");
+                    "Please complete all required information."
+            );
             return;
         }
 
@@ -204,19 +176,18 @@ public class TariffPlanSubmissionViewController {
         catch (Exception e) {
 
             outputLabel.setText(
-                    "Please enter valid numeric rates.");
+                    "Please enter valid numeric rates."
+            );
             return;
         }
 
-        if (!(voiceCallRate >= 0)
-                || !(smsRate >= 0)
-                || !(dataRate >= 0)
-                || voiceCallRate == Float.POSITIVE_INFINITY
-                || smsRate == Float.POSITIVE_INFINITY
-                || dataRate == Float.POSITIVE_INFINITY) {
+        if (!(voiceCallRate >= 0
+                && smsRate >= 0
+                && dataRate >= 0)) {
 
             outputLabel.setText(
-                    "Rates must be valid non-negative numbers.");
+                    "Rates must be valid non-negative numbers."
+            );
             return;
         }
 
@@ -235,10 +206,11 @@ public class TariffPlanSubmissionViewController {
 
         try {
 
-            File f = new File("TariffPlanSubmission.bin");
+            File f;
+            FileOutputStream fos;
+            ObjectOutputStream oos;
 
-            FileOutputStream fos = null;
-            ObjectOutputStream oos = null;
+            f = new File("TariffPlanSubmission.bin");
 
             if (f.exists() && f.length() > 0) {
 
@@ -259,12 +231,64 @@ public class TariffPlanSubmissionViewController {
             showTariffPlans();
 
             outputLabel.setText(
-                    "Tariff Plan Submitted Successfully.");
+                    "Tariff Plan Submitted Successfully."
+            );
         }
         catch (Exception e) {
 
             outputLabel.setText(
-                    "Tariff Plan Submission Failed.");
+                    "Tariff Plan Submission Failed."
+            );
+        }
+    }
+
+    public ArrayList<TariffPlanSubmission> loadTariffPlans()
+            throws IOException {
+
+        File f;
+        FileInputStream fis;
+        ObjectInputStream ois;
+        TariffPlanSubmission plan;
+
+        ArrayList<TariffPlanSubmission> records =
+                new ArrayList<>();
+
+        f = new File("TariffPlanSubmission.bin");
+
+        if (!f.exists() || f.length() == 0) {
+
+            return records;
+        }
+
+        fis = new FileInputStream(f);
+        ois = new ObjectInputStream(fis);
+
+        try {
+
+            while (true) {
+
+                plan = (TariffPlanSubmission)
+                        ois.readObject();
+
+                records.add(plan);
+            }
+        }
+        catch (Exception e) {
+
+        }
+
+        ois.close();
+
+        return records;
+    }
+
+    public void showTariffPlans() {
+
+        tableViewTariff.getItems().clear();
+
+        for (TariffPlanSubmission plan : tariffList) {
+
+            tableViewTariff.getItems().add(plan);
         }
     }
 
@@ -273,25 +297,12 @@ public class TariffPlanSubmissionViewController {
 
         try {
 
-            FXMLLoader myFxmlLoader = new FXMLLoader(
-                    BushraApplication.class.getResource(
-                            "/org/main/btrc_simulating_website_project/Farah_Bushra_2520877/TelecomOperatorRepresentativeView/TelecomOperatorRepresentiveView.fxml"
-                    )
+            Helper.newWindow(
+                    "/org/main/btrc_simulating_website_project/Farah_Bushra_2520877/TelecomOperatorRepresentativeView/TelecomOperatorRepresentiveView.fxml",
+                    "Telecom Operator Representative Dashboard"
             );
-
-            Scene nextScene = new Scene(myFxmlLoader.load());
-
-            Stage currentStage =
-                    (Stage)((Node) actionEvent.getSource())
-                            .getScene().getWindow();
-
-            currentStage.setScene(nextScene);
-            currentStage.setTitle(
-                    "Telecom Operator Representative Dashboard");
-
-            currentStage.show();
         }
-        catch (Exception e) {
+        catch (IOException e) {
 
             outputLabel.setText("Unable to open dashboard.");
         }

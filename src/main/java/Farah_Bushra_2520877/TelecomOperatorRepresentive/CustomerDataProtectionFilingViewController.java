@@ -1,15 +1,11 @@
 
 package Farah_Bushra_2520877.TelecomOperatorRepresentive;
 
-import Farah_Bushra_2520877.BushraApplication;
+import Farah_Bushra_2520877.Helper;
 import Farah_Bushra_2520877.CitizenServiceUser.AppendableObjectOutputStream;
 
 import javafx.event.ActionEvent;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
-import javafx.scene.Scene;
 import javafx.scene.control.*;
-import javafx.stage.Stage;
 
 import java.io.*;
 import java.time.LocalDate;
@@ -68,20 +64,6 @@ public class CustomerDataProtectionFilingViewController
                 "Data Anonymization",
                 "Multiple Protection Measures"
         );
-
-        outputLabel.setEditable(false);
-    }
-
-    public boolean isValidEmail(String email) {
-
-        int atPosition = email.indexOf("@");
-        int dotPosition = email.lastIndexOf(".");
-
-        return atPosition > 0
-                && atPosition == email.lastIndexOf("@")
-                && dotPosition > atPosition + 1
-                && dotPosition < email.length() - 1
-                && !email.contains(" ");
     }
 
     @javafx.fxml.FXML
@@ -94,7 +76,6 @@ public class CustomerDataProtectionFilingViewController
         dataRetentionPeriod.clear();
 
         protectionMeasureComboBox.setValue(null);
-
         dataProtectionOfficerTextField.clear();
         officerContactEmailTextField.clear();
 
@@ -152,25 +133,17 @@ public class CustomerDataProtectionFilingViewController
                 || filingDate == null
                 || protectionDetails.isEmpty()) {
 
-            outputLabel.setText("Please complete all required information.");
-            return;
-        }
-
-        if (!isValidEmail(officerContactEmail)) {
-
-            outputLabel.setText("Please enter a valid email address.");
-            return;
-        }
-
-        if (LocalDate.now().isBefore(filingDate)) {
-
-            outputLabel.setText("Filing date cannot be in the future.");
+            outputLabel.setText(
+                    "Please complete all required information."
+            );
             return;
         }
 
         if (!declaration) {
 
-            outputLabel.setText("Please confirm the declaration.");
+            outputLabel.setText(
+                    "Please confirm the declaration."
+            );
             return;
         }
 
@@ -192,10 +165,11 @@ public class CustomerDataProtectionFilingViewController
 
         try {
 
-            File f = new File("CustomerDataProtectionFiling.bin");
+            File f;
+            FileOutputStream fos;
+            ObjectOutputStream oos;
 
-            FileOutputStream fos = null;
-            ObjectOutputStream oos = null;
+            f = new File("CustomerDataProtectionFiling.bin");
 
             if (f.exists()) {
 
@@ -217,7 +191,9 @@ public class CustomerDataProtectionFilingViewController
         }
         catch (Exception e) {
 
-            outputLabel.setText("Customer Data Protection Filing Failed.");
+            outputLabel.setText(
+                    "Customer Data Protection Filing Failed."
+            );
         }
     }
 
@@ -226,22 +202,12 @@ public class CustomerDataProtectionFilingViewController
 
         try {
 
-            FXMLLoader myFxmlLoader = new FXMLLoader(
-                    BushraApplication.class.getResource(
-                            "/org/main/btrc_simulating_website_project/Farah_Bushra_2520877/TelecomOperatorRepresentativeView/TelecomOperatorRepresentiveView.fxml"
-                    )
+            Helper.newWindow(
+                    "/org/main/btrc_simulating_website_project/Farah_Bushra_2520877/TelecomOperatorRepresentativeView/TelecomOperatorRepresentiveView.fxml",
+                    "Telecom Operator Representative Dashboard"
             );
-
-            Scene nextScene = new Scene(myFxmlLoader.load());
-
-            Stage currentStage =
-                    (Stage)((Node) actionEvent.getSource()).getScene().getWindow();
-
-            currentStage.setScene(nextScene);
-            currentStage.setTitle("Telecom Operator Representative Dashboard");
-            currentStage.show();
         }
-        catch (Exception e) {
+        catch (IOException e) {
 
             outputLabel.setText("Unable to open dashboard.");
         }

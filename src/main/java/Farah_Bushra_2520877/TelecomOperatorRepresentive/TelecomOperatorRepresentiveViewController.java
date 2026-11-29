@@ -1,13 +1,10 @@
 
 package Farah_Bushra_2520877.TelecomOperatorRepresentive;
 
-import Farah_Bushra_2520877.BushraApplication;
-
+import Farah_Bushra_2520877.Helper;
 import javafx.event.ActionEvent;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
-import javafx.scene.Scene;
-import javafx.stage.Stage;
+
+import java.io.IOException;
 
 public class TelecomOperatorRepresentiveViewController
 {
@@ -20,21 +17,12 @@ public class TelecomOperatorRepresentiveViewController
 
         try {
 
-            FXMLLoader myFxmlLoader = new FXMLLoader(
-                    BushraApplication.class.getResource(
-                            "/org/main/btrc_simulating_website_project/Farah_Bushra_2520877/TelecomOperatorRepresentativeView/QoSSelfAuditSubmissionView.fxml"
-                    )
+            Helper.newWindow(
+                    "/org/main/btrc_simulating_website_project/Farah_Bushra_2520877/TelecomOperatorRepresentativeView/QoSSelfAuditSubmissionView.fxml",
+                    "QoS Self-Audit Submission"
             );
-
-            Scene nextScene = new Scene(myFxmlLoader.load());
-
-            Stage currentStage = (Stage)((Node) actionEvent.getSource()).getScene().getWindow();
-
-            currentStage.setScene(nextScene);
-            currentStage.setTitle("QoS Self-Audit Submission");
-            currentStage.show();
         }
-        catch (Exception e) {
+        catch (IOException e) {
 
         }
     }
@@ -44,21 +32,12 @@ public class TelecomOperatorRepresentiveViewController
 
         try {
 
-            FXMLLoader myFxmlLoader = new FXMLLoader(
-                    BushraApplication.class.getResource(
-                            "/org/main/btrc_simulating_website_project/Farah_Bushra_2520877/TelecomOperatorRepresentativeView/TariffPlanSubmissionView.fxml"
-                    )
+            Helper.newWindow(
+                    "/org/main/btrc_simulating_website_project/Farah_Bushra_2520877/TelecomOperatorRepresentativeView/TariffPlanSubmissionView.fxml",
+                    "Tariff Plan Submission"
             );
-
-            Scene nextScene = new Scene(myFxmlLoader.load());
-
-            Stage currentStage = (Stage)((Node) actionEvent.getSource()).getScene().getWindow();
-
-            currentStage.setScene(nextScene);
-            currentStage.setTitle("Tariff Plan Submission");
-            currentStage.show();
         }
-        catch (Exception e) {
+        catch (IOException e) {
 
         }
     }
@@ -68,21 +47,12 @@ public class TelecomOperatorRepresentiveViewController
 
         try {
 
-            FXMLLoader myFxmlLoader = new FXMLLoader(
-                    BushraApplication.class.getResource(
-                            "/org/main/btrc_simulating_website_project/Farah_Bushra_2520877/TelecomOperatorRepresentativeView/SubmitLiscenseApplicationView.fxml"
-                    )
+            Helper.newWindow(
+                    "/org/main/btrc_simulating_website_project/Farah_Bushra_2520877/TelecomOperatorRepresentativeView/SubmitLiscenseApplicationView.fxml",
+                    "Submit License Application"
             );
-
-            Scene nextScene = new Scene(myFxmlLoader.load());
-
-            Stage currentStage = (Stage)((Node) actionEvent.getSource()).getScene().getWindow();
-
-            currentStage.setScene(nextScene);
-            currentStage.setTitle("Submit License Application");
-            currentStage.show();
         }
-        catch (Exception e) {
+        catch (IOException e) {
 
         }
     }
@@ -97,21 +67,12 @@ public class TelecomOperatorRepresentiveViewController
 
         try {
 
-            FXMLLoader myFxmlLoader = new FXMLLoader(
-                    BushraApplication.class.getResource(
-                            "/org/main/btrc_simulating_website_project/Farah_Bushra_2520877/TelecomOperatorRepresentativeView/RegulatoryFeePaymentRecordView.fxml"
-                    )
+            Helper.newWindow(
+                    "/org/main/btrc_simulating_website_project/Farah_Bushra_2520877/TelecomOperatorRepresentativeView/RegulatoryFeePaymentRecordView.fxml",
+                    "Regulatory Fee Payment Record"
             );
-
-            Scene nextScene = new Scene(myFxmlLoader.load());
-
-            Stage currentStage = (Stage)((Node) actionEvent.getSource()).getScene().getWindow();
-
-            currentStage.setScene(nextScene);
-            currentStage.setTitle("Regulatory Fee Payment Record");
-            currentStage.show();
         }
-        catch (Exception e) {
+        catch (IOException e) {
 
         }
     }
@@ -121,21 +82,12 @@ public class TelecomOperatorRepresentiveViewController
 
         try {
 
-            FXMLLoader myFxmlLoader = new FXMLLoader(
-                    BushraApplication.class.getResource(
-                            "/org/main/btrc_simulating_website_project/Farah_Bushra_2520877/TelecomOperatorRepresentativeView/SubmitNetworkExpansionNotificationView.fxml"
-                    )
+            Helper.newWindow(
+                    "/org/main/btrc_simulating_website_project/Farah_Bushra_2520877/TelecomOperatorRepresentativeView/SubmitNetworkExpansionNotificationView.fxml",
+                    "Submit Network Expansion Notification"
             );
-
-            Scene nextScene = new Scene(myFxmlLoader.load());
-
-            Stage currentStage = (Stage)((Node) actionEvent.getSource()).getScene().getWindow();
-
-            currentStage.setScene(nextScene);
-            currentStage.setTitle("Submit Network Expansion Notification");
-            currentStage.show();
         }
-        catch (Exception e) {
+        catch (IOException e) {
 
         }
     }
@@ -145,21 +97,12 @@ public class TelecomOperatorRepresentiveViewController
 
         try {
 
-            FXMLLoader myFxmlLoader = new FXMLLoader(
-                    BushraApplication.class.getResource(
-                            "/org/main/btrc_simulating_website_project/Farah_Bushra_2520877/TelecomOperatorRepresentativeView/CustomerDataProtectionFilingView.fxml"
-                    )
+            Helper.newWindow(
+                    "/org/main/btrc_simulating_website_project/Farah_Bushra_2520877/TelecomOperatorRepresentativeView/CustomerDataProtectionFilingView.fxml",
+                    "Customer Data Protection Filing"
             );
-
-            Scene nextScene = new Scene(myFxmlLoader.load());
-
-            Stage currentStage = (Stage)((Node) actionEvent.getSource()).getScene().getWindow();
-
-            currentStage.setScene(nextScene);
-            currentStage.setTitle("Customer Data Protection Filing");
-            currentStage.show();
         }
-        catch (Exception e) {
+        catch (IOException e) {
 
         }
     }
@@ -169,21 +112,12 @@ public class TelecomOperatorRepresentiveViewController
 
         try {
 
-            FXMLLoader myFxmlLoader = new FXMLLoader(
-                    BushraApplication.class.getResource(
-                            "/org/main/btrc_simulating_website_project/Farah_Bushra_2520877/TelecomOperatorRepresentativeView/SpectrumRequestSubmissionView.fxml"
-                    )
+            Helper.newWindow(
+                    "/org/main/btrc_simulating_website_project/Farah_Bushra_2520877/TelecomOperatorRepresentativeView/SpectrumRequestSubmissionView.fxml",
+                    "Spectrum Request Submission"
             );
-
-            Scene nextScene = new Scene(myFxmlLoader.load());
-
-            Stage currentStage = (Stage)((Node) actionEvent.getSource()).getScene().getWindow();
-
-            currentStage.setScene(nextScene);
-            currentStage.setTitle("Spectrum Request Submission");
-            currentStage.show();
         }
-        catch (Exception e) {
+        catch (IOException e) {
 
         }
     }
@@ -193,21 +127,12 @@ public class TelecomOperatorRepresentiveViewController
 
         try {
 
-            FXMLLoader myFxmlLoader = new FXMLLoader(
-                    BushraApplication.class.getResource(
-                            "/org/main/btrc_simulating_website_project/Farah_Bushra_2520877/TelecomOperatorRepresentativeView/RegulatorySelfReportingView.fxml"
-                    )
+            Helper.newWindow(
+                    "/org/main/btrc_simulating_website_project/Farah_Bushra_2520877/TelecomOperatorRepresentativeView/RegulatorySelfReportingView.fxml",
+                    "Regulatory Self-Reporting"
             );
-
-            Scene nextScene = new Scene(myFxmlLoader.load());
-
-            Stage currentStage = (Stage)((Node) actionEvent.getSource()).getScene().getWindow();
-
-            currentStage.setScene(nextScene);
-            currentStage.setTitle("Regulatory Self-Reporting");
-            currentStage.show();
         }
-        catch (Exception e) {
+        catch (IOException e) {
 
         }
     }

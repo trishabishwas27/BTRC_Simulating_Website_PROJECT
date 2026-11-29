@@ -1,14 +1,10 @@
 
 package Farah_Bushra_2520877.CitizenServiceUser;
 
-import Farah_Bushra_2520877.BushraApplication;
+import Farah_Bushra_2520877.Helper;
 import javafx.event.ActionEvent;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
-import javafx.scene.Scene;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
-import javafx.stage.Stage;
 
 import java.io.*;
 import java.util.ArrayList;
@@ -29,7 +25,7 @@ public class ServiceQualityInquiryViewController
     private TextField outputLabel;
 
     private ArrayList<ServiceQualityInquiry> qualityList =
-            new ArrayList<ServiceQualityInquiry>();
+            new ArrayList<>();
 
     @javafx.fxml.FXML
     public void initialize() {
@@ -46,7 +42,15 @@ public class ServiceQualityInquiryViewController
         File f = new File("ServiceQuality.bin");
 
         if (f.exists()) {
-            loadServiceQuality();
+
+            try {
+
+                qualityList = loadServiceQuality();
+            }
+            catch (IOException e) {
+
+                outputLabel.setText("Unable to load service quality records.");
+            }
         }
         else {
 
@@ -98,10 +102,13 @@ public class ServiceQualityInquiryViewController
         qualityStatusTextField.clear();
         serviceRemarksTextField.clear();
 
-        if (operatorName == null || serviceType == null
+        if (operatorName == null
+                || serviceType == null
                 || area.isEmpty()) {
 
-            outputLabel.setText("Please complete all search information.");
+            outputLabel.setText(
+                    "Please complete all search information."
+            );
             return;
         }
 
@@ -119,44 +126,51 @@ public class ServiceQualityInquiryViewController
                         quality.getServiceRemarks()
                 );
 
-                outputLabel.setText("Service Quality Information Found.");
+                outputLabel.setText(
+                        "Service Quality Information Found."
+                );
+
                 return;
             }
         }
 
-        outputLabel.setText("No matching service quality information found.");
+        outputLabel.setText(
+                "No matching service quality information found."
+        );
     }
 
-    public void loadServiceQuality() {
+    public ArrayList<ServiceQualityInquiry> loadServiceQuality()
+            throws IOException {
 
-        FileInputStream fis = null;
-        ObjectInputStream ois = null;
+        File f;
+        FileInputStream fis;
+        ObjectInputStream ois;
+        ServiceQualityInquiry quality;
+
+        ArrayList<ServiceQualityInquiry> qualityRecords =
+                new ArrayList<>();
+
+        f = new File("ServiceQuality.bin");
+
+        fis = new FileInputStream(f);
+        ois = new ObjectInputStream(fis);
 
         try {
 
-            fis = new FileInputStream("ServiceQuality.bin");
-            ois = new ObjectInputStream(fis);
-
-            if (!qualityList.isEmpty()) {
-                qualityList.clear();
-            }
-
             while (true) {
 
-                qualityList.add(
-                        (ServiceQualityInquiry) ois.readObject()
-                );
+                quality = (ServiceQualityInquiry) ois.readObject();
+
+                qualityRecords.add(quality);
             }
         }
         catch (Exception e) {
 
-            try {
-                ois.close();
-            }
-            catch (Exception e2) {
-
-            }
         }
+
+        ois.close();
+
+        return qualityRecords;
     }
 
     @javafx.fxml.FXML
@@ -164,21 +178,12 @@ public class ServiceQualityInquiryViewController
 
         try {
 
-            FXMLLoader myFxmlLoader = new FXMLLoader(
-                    BushraApplication.class.getResource(
-                            "/org/main/btrc_simulating_website_project/Farah_Bushra_2520877/CitizenServiceUserView/CitizenServiceUserView.fxml"
-                    )
+            Helper.newWindow(
+                    "/org/main/btrc_simulating_website_project/Farah_Bushra_2520877/CitizenServiceUserView/CitizenServiceUserView.fxml",
+                    "Citizen Service User Dashboard"
             );
-
-            Scene nextScene = new Scene(myFxmlLoader.load());
-
-            Stage currentStage = (Stage)((Node) actionEvent.getSource()).getScene().getWindow();
-
-            currentStage.setScene(nextScene);
-            currentStage.setTitle("Citizen Service User Dashboard");
-            currentStage.show();
         }
-        catch (Exception e) {
+        catch (IOException e) {
 
             outputLabel.setText("Unable to open dashboard.");
         }

@@ -1,15 +1,11 @@
 
 package Farah_Bushra_2520877.TelecomOperatorRepresentive;
 
-import Farah_Bushra_2520877.BushraApplication;
+import Farah_Bushra_2520877.Helper;
 import Farah_Bushra_2520877.CitizenServiceUser.AppendableObjectOutputStream;
 
 import javafx.event.ActionEvent;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
-import javafx.scene.Scene;
 import javafx.scene.control.*;
-import javafx.stage.Stage;
 
 import java.io.*;
 import java.time.LocalDate;
@@ -36,101 +32,80 @@ public class SubmitLiscenseApplicationViewController
     @javafx.fxml.FXML
     private TextField outputLabelTextField;
 
-    private ArrayList<SubmitLiscenseApplication> applicationList;
-
-    private ArrayList<String> registeredCompanyNumbers;
+    private ArrayList<SubmitLiscenseApplication> applicationList =
+            new ArrayList<>();
 
     @javafx.fxml.FXML
     public void initialize() {
-
-        applicationList = new ArrayList<SubmitLiscenseApplication>();
-
-        registeredCompanyNumbers = new ArrayList<String>();
-
-        registeredCompanyNumbers.add("REG-1001");
-        registeredCompanyNumbers.add("REG-1002");
 
         liscenseTypeComboBox.getItems().addAll(
                 "Mobile Operator", "ISP", "Other"
         );
 
-        applicationIdTextField.setEditable(false);
-        applicationStatusTextFIeld.setEditable(false);
-        outputLabelTextField.setEditable(false);
-
         applicationIdTextField.setText("Not Generated");
         applicationStatusTextFIeld.setText("Not Submitted");
 
-        loadApplications();
-    }
+        try {
 
-    private boolean isValid() {
-
-        boolean valid = true;
-
-        if (companyNameTextField.getText().isEmpty()
-                || registrationNumberTextField.getText().isEmpty()
-                || contactInformationTextField.getText().isEmpty()
-                || liscenseTypeComboBox.getValue() == null
-                || reasonForApplyingTextArea.getText().isEmpty()
-                || applicationDateDatePicker.getValue() == null) {
-
-            valid = false;
+            applicationList = loadApplications();
         }
+        catch (IOException e) {
 
-        return valid;
+            outputLabelTextField.setText(
+                    "Unable to load previous applications."
+            );
+        }
     }
 
     @javafx.fxml.FXML
     public void SubmitApplicationOnAction(ActionEvent actionEvent) {
 
-        if (!isValid()) {
+        String companyName = companyNameTextField.getText();
+
+        String registrationNumber =
+                registrationNumberTextField.getText();
+
+        String contactInformation =
+                contactInformationTextField.getText();
+
+        String licenseType = liscenseTypeComboBox.getValue();
+
+        String reasonForApplying =
+                reasonForApplyingTextArea.getText();
+
+        LocalDate applicationDate =
+                applicationDateDatePicker.getValue();
+
+        if (companyName.isEmpty()
+                || registrationNumber.isEmpty()
+                || contactInformation.isEmpty()
+                || licenseType == null
+                || reasonForApplying.isEmpty()
+                || applicationDate == null) {
 
             Alert a = new Alert(Alert.AlertType.ERROR);
 
             a.setTitle("Invalid Application");
-            a.setContentText("Please complete all required information.");
-            a.showAndWait();
 
+            a.setContentText(
+                    "Please complete all required information."
+            );
+
+            a.showAndWait();
             return;
         }
 
-        String companyName = companyNameTextField.getText();
-        String registrationNumber = registrationNumberTextField.getText();
-        String contactInformation = contactInformationTextField.getText();
-        String licenseType = liscenseTypeComboBox.getValue();
-        String reasonForApplying = reasonForApplyingTextArea.getText();
-        LocalDate applicationDate = applicationDateDatePicker.getValue();
-
-        if (LocalDate.now().isBefore(applicationDate)) {
+        if (applicationDate.isAfter(LocalDate.now())) {
 
             Alert a = new Alert(Alert.AlertType.ERROR);
 
             a.setTitle("Invalid Application Date");
-            a.setContentText("Application date cannot be in the future.");
+
+            a.setContentText(
+                    "Application date cannot be in the future."
+            );
+
             a.showAndWait();
-
-            return;
-        }
-
-        boolean registrationFound = false;
-
-        for (String reg : registeredCompanyNumbers) {
-
-            if (reg.equals(registrationNumber)) {
-
-                registrationFound = true;
-            }
-        }
-
-        if (!registrationFound) {
-
-            Alert a = new Alert(Alert.AlertType.ERROR);
-
-            a.setTitle("Registration Verification");
-            a.setContentText("Company registration information does not match.");
-            a.showAndWait();
-
             return;
         }
 
@@ -143,14 +118,29 @@ public class SubmitLiscenseApplicationViewController
             Alert a = new Alert(Alert.AlertType.ERROR);
 
             a.setTitle("Registration Verification");
-            a.setContentText("Company name and registration number do not match.");
-            a.showAndWait();
 
+            a.setContentText(
+                    "Company name and registration number do not match."
+            );
+
+            a.showAndWait();
+            return;
+        }
+
+        try {
+
+            applicationList = loadApplications();
+        }
+        catch (IOException e) {
+
+            outputLabelTextField.setText(
+                    "Unable to load previous applications."
+            );
             return;
         }
 
         String applicationId =
-                Integer.toString(applicationList.size() + 1);
+                "" + (applicationList.size() + 1);
 
         SubmitLiscenseApplication newApplication =
                 new SubmitLiscenseApplication(
@@ -166,10 +156,11 @@ public class SubmitLiscenseApplicationViewController
 
         try {
 
-            File f = new File("LicenseApplication.bin");
+            File f;
+            FileOutputStream fos;
+            ObjectOutputStream oos;
 
-            FileOutputStream fos = null;
-            ObjectOutputStream oos = null;
+            f = new File("LicenseApplication.bin");
 
             if (f.exists()) {
 
@@ -203,37 +194,44 @@ public class SubmitLiscenseApplicationViewController
         }
     }
 
-    public void loadApplications() {
+    public ArrayList<SubmitLiscenseApplication> loadApplications()
+            throws IOException {
 
-        FileInputStream fis = null;
-        ObjectInputStream ois = null;
+        File f;
+        FileInputStream fis;
+        ObjectInputStream ois;
+        SubmitLiscenseApplication application;
+
+        ArrayList<SubmitLiscenseApplication> records =
+                new ArrayList<>();
+
+        f = new File("LicenseApplication.bin");
+
+        if (!f.exists()) {
+
+            return records;
+        }
+
+        fis = new FileInputStream(f);
+        ois = new ObjectInputStream(fis);
 
         try {
 
-            fis = new FileInputStream("LicenseApplication.bin");
-            ois = new ObjectInputStream(fis);
-
-            if (!applicationList.isEmpty()) {
-
-                applicationList.clear();
-            }
-
             while (true) {
 
-                applicationList.add(
-                        (SubmitLiscenseApplication) ois.readObject()
-                );
+                application =
+                        (SubmitLiscenseApplication) ois.readObject();
+
+                records.add(application);
             }
         }
         catch (Exception e) {
 
-            try {
-                ois.close();
-            }
-            catch (Exception e2) {
-
-            }
         }
+
+        ois.close();
+
+        return records;
     }
 
     @javafx.fxml.FXML
@@ -241,23 +239,16 @@ public class SubmitLiscenseApplicationViewController
 
         try {
 
-            FXMLLoader myFxmlLoader = new FXMLLoader(
-                    BushraApplication.class.getResource(
-                            "/org/main/btrc_simulating_website_project/Farah_Bushra_2520877/TelecomOperatorRepresentativeView/TelecomOperatorRepresentiveView.fxml"
-                    )
+            Helper.newWindow(
+                    "/org/main/btrc_simulating_website_project/Farah_Bushra_2520877/TelecomOperatorRepresentativeView/TelecomOperatorRepresentiveView.fxml",
+                    "Telecom Operator Representative Dashboard"
             );
-
-            Scene nextScene = new Scene(myFxmlLoader.load());
-
-            Stage currentStage = (Stage)((Node) actionEvent.getSource()).getScene().getWindow();
-
-            currentStage.setScene(nextScene);
-            currentStage.setTitle("Telecom Operator Representative Dashboard");
-            currentStage.show();
         }
-        catch (Exception e) {
+        catch (IOException e) {
 
-            outputLabelTextField.setText("Unable to open dashboard.");
+            outputLabelTextField.setText(
+                    "Unable to open dashboard."
+            );
         }
     }
 }

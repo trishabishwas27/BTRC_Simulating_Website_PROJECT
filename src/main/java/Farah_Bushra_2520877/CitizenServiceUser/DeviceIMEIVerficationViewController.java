@@ -1,13 +1,9 @@
 
 package Farah_Bushra_2520877.CitizenServiceUser;
 
-import Farah_Bushra_2520877.BushraApplication;
+import Farah_Bushra_2520877.Helper;
 import javafx.event.ActionEvent;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
-import javafx.scene.Scene;
 import javafx.scene.control.TextField;
-import javafx.stage.Stage;
 
 import java.io.*;
 import java.util.ArrayList;
@@ -24,11 +20,11 @@ public class DeviceIMEIVerficationViewController
     private TextField verificationStatusTextField;
     @javafx.fxml.FXML
     private TextField deviceBrandTextField;
-
-    private ArrayList<DeviceIMEIVerification> deviceList =
-            new ArrayList<DeviceIMEIVerification>();
     @javafx.fxml.FXML
     private TextField outputLabel;
+
+    private ArrayList<DeviceIMEIVerification> deviceList =
+            new ArrayList<>();
 
     @javafx.fxml.FXML
     public void initialize() {
@@ -37,7 +33,14 @@ public class DeviceIMEIVerficationViewController
 
         if (f.exists()) {
 
-            loadDeviceRecords();
+            try {
+
+                deviceList = loadDeviceRecords();
+            }
+            catch (IOException e) {
+
+                outputLabel.setText("Unable to load device records.");
+            }
         }
         else {
 
@@ -69,8 +72,7 @@ public class DeviceIMEIVerficationViewController
         deviceModelTextField.clear();
         deviceStatusTextField.clear();
         verificationStatusTextField.clear();
-
-        outputLabel.setText("");
+        outputLabel.clear();
     }
 
     @javafx.fxml.FXML
@@ -93,16 +95,6 @@ public class DeviceIMEIVerficationViewController
 
             outputLabel.setText("IMEI number must contain 15 digits.");
             return;
-        }
-
-        for (int i = 0; i < imeiNumber.length(); i++) {
-
-            if (imeiNumber.charAt(i) < '0'
-                    || imeiNumber.charAt(i) > '9') {
-
-                outputLabel.setText("IMEI number must contain digits only.");
-                return;
-            }
         }
 
         for (DeviceIMEIVerification device : deviceList) {
@@ -134,36 +126,38 @@ public class DeviceIMEIVerficationViewController
         outputLabel.setText("No matching device information found.");
     }
 
-    public void loadDeviceRecords() {
+    public ArrayList<DeviceIMEIVerification> loadDeviceRecords()
+            throws IOException {
 
-        FileInputStream fis = null;
-        ObjectInputStream ois = null;
+        File f;
+        FileInputStream fis;
+        ObjectInputStream ois;
+        DeviceIMEIVerification device;
+
+        ArrayList<DeviceIMEIVerification> deviceRecords =
+                new ArrayList<>();
+
+        f = new File("DeviceRegistry.bin");
+
+        fis = new FileInputStream(f);
+        ois = new ObjectInputStream(fis);
 
         try {
 
-            fis = new FileInputStream("DeviceRegistry.bin");
-            ois = new ObjectInputStream(fis);
-
-            if (!deviceList.isEmpty()) {
-                deviceList.clear();
-            }
-
             while (true) {
 
-                deviceList.add(
-                        (DeviceIMEIVerification) ois.readObject()
-                );
+                device = (DeviceIMEIVerification) ois.readObject();
+
+                deviceRecords.add(device);
             }
         }
         catch (Exception e) {
 
-            try {
-                ois.close();
-            }
-            catch (Exception e2) {
-
-            }
         }
+
+        ois.close();
+
+        return deviceRecords;
     }
 
     @javafx.fxml.FXML
@@ -171,21 +165,12 @@ public class DeviceIMEIVerficationViewController
 
         try {
 
-            FXMLLoader myFxmlLoader = new FXMLLoader(
-                    BushraApplication.class.getResource(
-                            "/org/main/btrc_simulating_website_project/Farah_Bushra_2520877/CitizenServiceUserView/CitizenServiceUserView.fxml"
-                    )
+            Helper.newWindow(
+                    "/org/main/btrc_simulating_website_project/Farah_Bushra_2520877/CitizenServiceUserView/CitizenServiceUserView.fxml",
+                    "Citizen Service User Dashboard"
             );
-
-            Scene nextScene = new Scene(myFxmlLoader.load());
-
-            Stage currentStage = (Stage)((Node) actionEvent.getSource()).getScene().getWindow();
-
-            currentStage.setScene(nextScene);
-            currentStage.setTitle("Citizen Service User Dashboard");
-            currentStage.show();
         }
-        catch (Exception e) {
+        catch (IOException e) {
 
             outputLabel.setText("Unable to open dashboard.");
         }

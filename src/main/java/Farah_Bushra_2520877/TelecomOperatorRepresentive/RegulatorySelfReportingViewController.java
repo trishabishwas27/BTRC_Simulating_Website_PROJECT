@@ -1,18 +1,13 @@
-
 package Farah_Bushra_2520877.TelecomOperatorRepresentive;
 
-import Farah_Bushra_2520877.BushraApplication;
+import Farah_Bushra_2520877.Helper;
 import Farah_Bushra_2520877.CitizenServiceUser.AppendableObjectOutputStream;
 
 import javafx.event.ActionEvent;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
-import javafx.scene.Scene;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
-import javafx.stage.Stage;
 
 import java.io.*;
 import java.time.LocalDate;
@@ -22,6 +17,8 @@ public class RegulatorySelfReportingViewController
     @javafx.fxml.FXML
     private ComboBox<String> reportCategoryComboBox;
     @javafx.fxml.FXML
+    private TextField outputLabel;
+    @javafx.fxml.FXML
     private TextArea reportDetailsTextArea;
     @javafx.fxml.FXML
     private TextField operatorNameTextField;
@@ -29,8 +26,6 @@ public class RegulatorySelfReportingViewController
     private TextField reportingPeriodTextField;
     @javafx.fxml.FXML
     private DatePicker submissionDatePicker;
-    @javafx.fxml.FXML
-    private TextField outputLabel;
 
     @javafx.fxml.FXML
     public void initialize() {
@@ -42,8 +37,6 @@ public class RegulatorySelfReportingViewController
                 "Service Quality Report",
                 "Other"
         );
-
-        outputLabel.setEditable(false);
     }
 
     @javafx.fxml.FXML
@@ -55,6 +48,22 @@ public class RegulatorySelfReportingViewController
         submissionDatePicker.setValue(null);
         reportDetailsTextArea.clear();
         outputLabel.clear();
+    }
+
+    @javafx.fxml.FXML
+    public void BackToDashboard(ActionEvent actionEvent) {
+
+        try {
+
+            Helper.newWindow(
+                    "/org/main/btrc_simulating_website_project/Farah_Bushra_2520877/TelecomOperatorRepresentativeView/TelecomOperatorRepresentiveView.fxml",
+                    "Telecom Operator Representative Dashboard"
+            );
+        }
+        catch (IOException e) {
+
+            outputLabel.setText("Unable to open dashboard.");
+        }
     }
 
     @javafx.fxml.FXML
@@ -72,13 +81,17 @@ public class RegulatorySelfReportingViewController
                 || submissionDate == null
                 || reportDetails.isEmpty()) {
 
-            outputLabel.setText("Please complete all required information.");
+            outputLabel.setText(
+                    "Please complete all required information."
+            );
             return;
         }
 
-        if (LocalDate.now().isBefore(submissionDate)) {
+        if (submissionDate.isAfter(LocalDate.now())) {
 
-            outputLabel.setText("Submission date cannot be in the future.");
+            outputLabel.setText(
+                    "Submission date cannot be in the future."
+            );
             return;
         }
 
@@ -93,10 +106,11 @@ public class RegulatorySelfReportingViewController
 
         try {
 
-            File f = new File("RegulatorySelfReport.bin");
+            File f;
+            FileOutputStream fos;
+            ObjectOutputStream oos;
 
-            FileOutputStream fos = null;
-            ObjectOutputStream oos = null;
+            f = new File("RegulatorySelfReport.bin");
 
             if (f.exists()) {
 
@@ -118,32 +132,9 @@ public class RegulatorySelfReportingViewController
         }
         catch (Exception e) {
 
-            outputLabel.setText("Regulatory Report Submission Failed.");
-        }
-    }
-
-    @javafx.fxml.FXML
-    public void BackToDashboard(ActionEvent actionEvent) {
-
-        try {
-
-            FXMLLoader myFxmlLoader = new FXMLLoader(
-                    BushraApplication.class.getResource(
-                            "/org/main/btrc_simulating_website_project/Farah_Bushra_2520877/TelecomOperatorRepresentativeView/TelecomOperatorRepresentiveView.fxml"
-                    )
+            outputLabel.setText(
+                    "Regulatory Report Submission Failed."
             );
-
-            Scene nextScene = new Scene(myFxmlLoader.load());
-
-            Stage currentStage = (Stage)((Node) actionEvent.getSource()).getScene().getWindow();
-
-            currentStage.setScene(nextScene);
-            currentStage.setTitle("Telecom Operator Representative Dashboard");
-            currentStage.show();
-        }
-        catch (Exception e) {
-
-            outputLabel.setText("Unable to open dashboard.");
         }
     }
 }

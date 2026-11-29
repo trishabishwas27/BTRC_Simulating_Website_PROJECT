@@ -1,27 +1,22 @@
-
 package Farah_Bushra_2520877.TelecomOperatorRepresentive;
 
-import Farah_Bushra_2520877.BushraApplication;
+import Farah_Bushra_2520877.Helper;
 import Farah_Bushra_2520877.CitizenServiceUser.AppendableObjectOutputStream;
 import Farah_Bushra_2520877.CitizenServiceUser.LicenseInformationInquiry;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
-import javafx.scene.Scene;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
-import javafx.stage.Stage;
 
 import java.io.*;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
-public class SpectrumRequestSubmissionViewController {
-
+public class SpectrumRequestSubmissionViewController
+{
     @FXML
     private TextField licenseNumberTextField;
     @FXML
@@ -57,9 +52,32 @@ public class SpectrumRequestSubmissionViewController {
                 "3500 MHz"
         );
 
-        outputLabel.setEditable(false);
+        File f = new File("LicenseRegistry.bin");
 
-        loadLicenses();
+        if (f.exists()) {
+
+            try {
+
+                licenseList = loadLicenses();
+            }
+            catch (IOException e) {
+
+                outputLabel.setText(
+                        "Unable to load license records."
+                );
+            }
+        }
+        else {
+
+            licenseList.add(new LicenseInformationInquiry(
+                    "1001",
+                    "Grameenphone",
+                    "Mobile Operator",
+                    LocalDate.of(2020, 1, 1),
+                    LocalDate.of(2030, 1, 1),
+                    "Active"
+            ));
+        }
 
         companyList.add(new TelecomCompany(
                 "REG-1001",
@@ -82,73 +100,43 @@ public class SpectrumRequestSubmissionViewController {
         }
     }
 
-    public void loadLicenses() {
+    public ArrayList<LicenseInformationInquiry> loadLicenses()
+            throws IOException {
 
-        licenseList.clear();
+        File f;
+        FileInputStream fis;
+        ObjectInputStream ois;
+        LicenseInformationInquiry license;
 
-        File f = new File("LicenseRegistry.bin");
+        ArrayList<LicenseInformationInquiry> licenseRecords =
+                new ArrayList<>();
 
-        if (!f.exists()) {
+        f = new File("LicenseRegistry.bin");
 
-            licenseList.add(
-                    new LicenseInformationInquiry(
-                            "1001",
-                            "Grameenphone",
-                            "Mobile Operator",
-                            LocalDate.of(2020, 1, 1),
-                            LocalDate.of(2030, 1, 1),
-                            "Active"
-                    )
-            );
-
-            return;
-        }
-
-        FileInputStream fis = null;
-        ObjectInputStream ois = null;
+        fis = new FileInputStream(f);
+        ois = new ObjectInputStream(fis);
 
         try {
-
-            fis = new FileInputStream(f);
-            ois = new ObjectInputStream(fis);
 
             while (true) {
 
-                licenseList.add(
-                        (LicenseInformationInquiry) ois.readObject()
-                );
-            }
-        }
-        catch (EOFException e) {
+                license =
+                        (LicenseInformationInquiry) ois.readObject();
 
-        }
-        catch (Exception e) {
-
-            licenseList.clear();
-
-            outputLabel.setText(
-                    "Unable to load license records.");
-        }
-
-        try {
-
-            if (ois != null) {
-
-                ois.close();
-            }
-            else if (fis != null) {
-
-                fis.close();
+                licenseRecords.add(license);
             }
         }
         catch (Exception e) {
 
         }
+
+        ois.close();
+
+        return licenseRecords;
     }
 
     public LicenseInformationInquiry findLicense(
-            String operatorName,
-            String licenseNumber) {
+            String operatorName, String licenseNumber) {
 
         for (TelecomCompany company : companyList) {
 
@@ -179,12 +167,6 @@ public class SpectrumRequestSubmissionViewController {
         return null;
     }
 
-    public boolean verifyLicense(String operatorName,
-                                 String licenseNumber) {
-
-        return findLicense(operatorName, licenseNumber) != null;
-    }
-
     @FXML
     public void ClearOnAction(ActionEvent actionEvent) {
 
@@ -202,9 +184,7 @@ public class SpectrumRequestSubmissionViewController {
     public void SubmitRequestOnAction(ActionEvent actionEvent) {
 
         String operatorName = operatorNameTextField.getText();
-
         String licenseNumber = licenseNumberTextField.getText();
-
         String frequencyBand = frequencyBandComboBox.getValue();
 
         String requestedBandwidth =
@@ -225,39 +205,38 @@ public class SpectrumRequestSubmissionViewController {
                 || purpose.isEmpty()) {
 
             outputLabel.setText(
-                    "Please complete all required information.");
-
+                    "Please complete all required information."
+            );
             return;
         }
 
-        double bandwidth;
+        float bandwidth;
 
         try {
 
-            bandwidth = Double.parseDouble(requestedBandwidth);
+            bandwidth = Float.parseFloat(requestedBandwidth);
         }
-        catch (NumberFormatException e) {
+        catch (Exception e) {
 
             outputLabel.setText(
-                    "Please enter a valid bandwidth.");
-
+                    "Please enter a valid bandwidth."
+            );
             return;
         }
 
-        if (!(bandwidth > 0)
-                || bandwidth == Double.POSITIVE_INFINITY) {
+        if (!(bandwidth > 0)) {
 
             outputLabel.setText(
-                    "Bandwidth must be a positive number.");
-
+                    "Bandwidth must be a positive number."
+            );
             return;
         }
 
-        if (LocalDate.now().isBefore(requestDate)) {
+        if (requestDate.isAfter(LocalDate.now())) {
 
             outputLabel.setText(
-                    "Request date cannot be in the future.");
-
+                    "Request date cannot be in the future."
+            );
             return;
         }
 
@@ -267,8 +246,8 @@ public class SpectrumRequestSubmissionViewController {
         if (matchedLicense == null) {
 
             outputLabel.setText(
-                    "Invalid operator name or license number.");
-
+                    "Invalid operator name or license number."
+            );
             return;
         }
 
@@ -287,21 +266,20 @@ public class SpectrumRequestSubmissionViewController {
 
         try {
 
-            File f = new File("SpectrumRequest.bin");
+            File f;
+            FileOutputStream fos;
+            ObjectOutputStream oos;
 
-            FileOutputStream fos = null;
-            ObjectOutputStream oos = null;
+            f = new File("SpectrumRequest.bin");
 
-            if (f.exists() && f.length() > 0) {
+            if (f.exists()) {
 
                 fos = new FileOutputStream(f, true);
-
                 oos = new AppendableObjectOutputStream(fos);
             }
             else {
 
                 fos = new FileOutputStream(f);
-
                 oos = new ObjectOutputStream(fos);
             }
 
@@ -309,12 +287,14 @@ public class SpectrumRequestSubmissionViewController {
             oos.close();
 
             outputLabel.setText(
-                    "Spectrum Request Submitted Successfully.");
+                    "Spectrum Request Submitted Successfully."
+            );
         }
         catch (Exception e) {
 
             outputLabel.setText(
-                    "Spectrum Request Submission Failed.");
+                    "Spectrum Request Submission Failed."
+            );
         }
     }
 
@@ -323,29 +303,14 @@ public class SpectrumRequestSubmissionViewController {
 
         try {
 
-            FXMLLoader myFxmlLoader = new FXMLLoader(
-                    BushraApplication.class.getResource(
-                            "/org/main/btrc_simulating_website_project/Farah_Bushra_2520877/TelecomOperatorRepresentativeView/TelecomOperatorRepresentiveView.fxml"
-                    )
+            Helper.newWindow(
+                    "/org/main/btrc_simulating_website_project/Farah_Bushra_2520877/TelecomOperatorRepresentativeView/TelecomOperatorRepresentiveView.fxml",
+                    "Telecom Operator Representative Dashboard"
             );
-
-            Scene nextScene = new Scene(myFxmlLoader.load());
-
-            Stage currentStage =
-                    (Stage)((Node) actionEvent.getSource())
-                            .getScene().getWindow();
-
-            currentStage.setScene(nextScene);
-
-            currentStage.setTitle(
-                    "Telecom Operator Representative Dashboard");
-
-            currentStage.show();
         }
-        catch (Exception e) {
+        catch (IOException e) {
 
-            outputLabel.setText(
-                    "Unable to open dashboard.");
+            outputLabel.setText("Unable to open dashboard.");
         }
     }
 }
