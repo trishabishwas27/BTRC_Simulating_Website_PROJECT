@@ -16,7 +16,7 @@ public final class DisruptionAdvisory extends BtrcRecord {
     private String message;
     private String status;
     private String publishedTime;
-    private ServiceDisruption linkedDisruption;   // HAS-A (aggregation): the outage this advisory is about
+    private ServiceDisruption linkedDisruption;
 
     public DisruptionAdvisory(String advisoryId, String linkedOutageId, String audience, String operator,
                               String region, String technology, String title, String affectedServices,

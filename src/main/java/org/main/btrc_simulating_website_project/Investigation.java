@@ -10,7 +10,7 @@ public final class Investigation extends BtrcRecord {
     private String determination;
     private String recommendedAction;
     private String attachments;
-    private Complaint linkedComplaint;   // HAS-A (aggregation): the complaint being investigated
+    private Complaint linkedComplaint;
 
     public Investigation(String ticketId, String findings, String evidence,
                          String determination, String recommendedAction, String attachments) {

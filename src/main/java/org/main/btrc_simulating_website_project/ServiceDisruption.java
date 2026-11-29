@@ -3,7 +3,7 @@ package org.main.btrc_simulating_website_project;
 public final class ServiceDisruption extends BtrcRecord {
     private static final long serialVersionUID = 1L;
 
-    private final int outageId;          // BUG FIX: was "private int getoutageId;" (typo -> compile error)
+    private final int outageId;
     private String region;
     private String severity;
     private String status;

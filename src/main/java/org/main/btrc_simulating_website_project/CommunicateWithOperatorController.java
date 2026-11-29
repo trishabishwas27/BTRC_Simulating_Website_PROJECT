@@ -1,71 +1,66 @@
 package org.main.btrc_simulating_website_project;
 
-
 import javafx.event.ActionEvent;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
-import javafx.scene.Scene;
+import javafx.fxml.FXML;
 import javafx.scene.control.*;
-import javafx.stage.Stage;
 
-import java.io.*;
+import java.io.IOException;
 import java.time.LocalDate;
 
-public class CommunicateWithOperatorController
-{
-    @javafx.fxml.FXML
+public class CommunicateWithOperatorController {
+
+    @FXML
     private TableView<Object> communicationThreadTableView;
-    @javafx.fxml.FXML
+    @FXML
     private TableColumn<Object, String> dateTableColumn;
-    @javafx.fxml.FXML
+    @FXML
     private TableColumn<Object, String> typeTableColumn;
-    @javafx.fxml.FXML
+    @FXML
     private TableColumn<Object, String> subjectTableColumn;
-    @javafx.fxml.FXML
+    @FXML
     private TableColumn<Object, String> statusTableColumn;
-    @javafx.fxml.FXML
+    @FXML
     private TableColumn<Object, String> deadlineTableColumn;
-    @javafx.fxml.FXML
+    @FXML
     private Label ticketIdLabel;
-    @javafx.fxml.FXML
+    @FXML
     private Label operatorNameLabel;
-    @javafx.fxml.FXML
+    @FXML
     private ComboBox<String> communicationTypeComboBox;
-    @javafx.fxml.FXML
+    @FXML
     private DatePicker responseDeadlineDatePicker;
-    @javafx.fxml.FXML
+    @FXML
     private TextField subjectTextField;
-    @javafx.fxml.FXML
+    @FXML
     private TextField attachmentsTextField;
-    @javafx.fxml.FXML
+    @FXML
     private TextArea messageTextArea;
 
-    @javafx.fxml.FXML
+    @FXML
     public void initialize() {
         communicationTypeComboBox.getItems().addAll("Information Request", "Response Demand", "Clarification", "Reminder");
+        communicationThreadTableView.getItems().setAll(BinFileHandler.loadAll("Communication.bin"));
     }
 
-    @javafx.fxml.FXML
+    @FXML
     public void markReviewedButtonOnAction(ActionEvent actionEvent) {
         Communication selected = (Communication) communicationThreadTableView.getSelectionModel().getSelectedItem();
         if (selected != null) {
-            selected.setStatus("Reviewed");
-            communicationThreadTableView.refresh();
+            BinFileHandler.<Communication>updateWhere("Communication.bin",
+                    c -> c.getTicketId().equals(selected.getTicketId()) && c.getSubject().equals(selected.getSubject()),
+                    c -> c.setStatus("Reviewed"));
+            communicationThreadTableView.getItems().setAll(BinFileHandler.loadAll("Communication.bin"));
         }
     }
 
-    @javafx.fxml.FXML
+    @FXML
     public void cancelButtonOnAction(ActionEvent actionEvent) {
-        communicationTypeComboBox.setValue(null);
-        responseDeadlineDatePicker.setValue(null);
-        subjectTextField.clear();
-        attachmentsTextField.clear();
-        messageTextArea.clear();
+
     }
 
-    @javafx.fxml.FXML
+    @FXML
     public void sendCommunicationButtonOnAction(ActionEvent actionEvent) {
-        Communication comm = new Communication(
+        Communication record = new Communication(
                 ticketIdLabel.getText(),
                 operatorNameLabel.getText(),
                 communicationTypeComboBox.getValue(),
@@ -76,37 +71,12 @@ public class CommunicateWithOperatorController
                 responseDeadlineDatePicker.getValue(),
                 "Sent"
         );
-
-        File f = null;
-        FileOutputStream fos = null;
-        ObjectOutputStream oos = null;
-
-        try {
-            f = new File("Communication.bin");
-            if (f.exists()) {
-                fos = new FileOutputStream(f, true);
-                oos = new AppendableObjectOutputStream(fos);
-            } else {
-                fos = new FileOutputStream(f);
-                oos = new ObjectOutputStream(fos);
-            }
-            oos.writeObject(comm);
-            oos.close();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-
-        communicationThreadTableView.getItems().add(comm);
+        BinFileHandler.save("Communication.bin", record);
+        communicationThreadTableView.getItems().setAll(BinFileHandler.loadAll("Communication.bin"));
     }
 
-    @javafx.fxml.FXML
+    @FXML
     public void backToDashboardButtonOnAction(ActionEvent actionEvent) throws IOException {
-        FXMLLoader anFxmlLoader = new FXMLLoader(HelloApplication.class.getResource("ComplaintInvestigationOfficerDashboard.fxml"));
-        Scene nextScene = new Scene(anFxmlLoader.load());
-        Stage currentStage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
-        currentStage.setScene(nextScene);
-        currentStage.show();
+        SceneSwitcher.switchScene(actionEvent, "ComplaintInvestigationOfficerDashboard.fxml");
     }
-
 }
-

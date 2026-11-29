@@ -2,7 +2,7 @@ package org.main.btrc_simulating_website_project;
 
 import java.time.LocalDate;
 
-public final class Communication extends BtrcRecord {
+public final class  Communication extends BtrcRecord {
     private static final long serialVersionUID = 1L;
 
     private String ticketId;

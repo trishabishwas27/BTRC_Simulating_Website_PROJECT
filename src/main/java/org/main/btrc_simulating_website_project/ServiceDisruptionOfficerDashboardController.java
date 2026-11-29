@@ -1,95 +1,59 @@
 package org.main.btrc_simulating_website_project;
 
 import javafx.event.ActionEvent;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
-import javafx.scene.Scene;
+import javafx.fxml.FXML;
 import javafx.scene.control.*;
-import javafx.stage.Stage;
 
 import java.io.IOException;
 
-public class ServiceDisruptionOfficerDashboardController
-{
-    @javafx.fxml.FXML
+public class ServiceDisruptionOfficerDashboardController {
+
+    @FXML
     private Label loggedInOfficerLabel;
-    @javafx.fxml.FXML
+    @FXML
     private Label ongoingOutagesLabel;
 
-    @javafx.fxml.FXML
+    @FXML
     public void initialize() {
     }
 
-    @javafx.fxml.FXML
+    @FXML
     public void outageTrackingButtonOnAction(ActionEvent actionEvent) throws IOException {
-        FXMLLoader anFxmlLoader = new FXMLLoader(HelloApplication.class.getResource("OutageHandling.fxml"));
-        Scene nextScene = new Scene(anFxmlLoader.load());
-        Stage currentStage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
-        currentStage.setScene(nextScene);
-        currentStage.show();
+        SceneSwitcher.switchScene(actionEvent, "OutageHandling.fxml");
     }
 
-    @javafx.fxml.FXML
+    @FXML
     public void fieldTeamDispatchButtonOnAction(ActionEvent actionEvent) throws IOException {
-        FXMLLoader anFxmlLoader = new FXMLLoader(HelloApplication.class.getResource("FieldTeamDispatch.fxml"));
-        Scene nextScene = new Scene(anFxmlLoader.load());
-        Stage currentStage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
-        currentStage.setScene(nextScene);
-        currentStage.show();
+        SceneSwitcher.switchScene(actionEvent, "FieldTeamDispatch.fxml");
     }
 
-    @javafx.fxml.FXML
+    @FXML
     public void disruptionAdvisoriesButtonOnAction(ActionEvent actionEvent) throws IOException {
-        FXMLLoader anFxmlLoader = new FXMLLoader(HelloApplication.class.getResource("DisruptionAdvisory.fxml"));
-        Scene nextScene = new Scene(anFxmlLoader.load());
-        Stage currentStage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
-        currentStage.setScene(nextScene);
-        currentStage.show();
+        SceneSwitcher.switchScene(actionEvent, "DisruptionAdvisory.fxml");
     }
 
-    @javafx.fxml.FXML
+    @FXML
     public void qosSlaEvaluationButtonOnAction(ActionEvent actionEvent) throws IOException {
-        FXMLLoader anFxmlLoader = new FXMLLoader(HelloApplication.class.getResource("QosSlaEvaluation.fxml"));
-        Scene nextScene = new Scene(anFxmlLoader.load());
-        Stage currentStage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
-        currentStage.setScene(nextScene);
-        currentStage.show();
+        SceneSwitcher.switchScene(actionEvent, "QosSlaEvaluation.fxml");
     }
 
-    @javafx.fxml.FXML
+    @FXML
     public void maintenanceApprovalsButtonOnAction(ActionEvent actionEvent) throws IOException {
-        FXMLLoader anFxmlLoader = new FXMLLoader(HelloApplication.class.getResource("MaintenanceApproval.fxml"));
-        Scene nextScene = new Scene(anFxmlLoader.load());
-        Stage currentStage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
-        currentStage.setScene(nextScene);
-        currentStage.show();
+        SceneSwitcher.switchScene(actionEvent, "MaintenanceApproval.fxml");
     }
 
-    @javafx.fxml.FXML
+    @FXML
     public void restorationVerificationButtonOnAction(ActionEvent actionEvent) throws IOException {
-        FXMLLoader anFxmlLoader = new FXMLLoader(HelloApplication.class.getResource("RestorationVerification.fxml"));
-        Scene nextScene = new Scene(anFxmlLoader.load());
-        Stage currentStage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
-        currentStage.setScene(nextScene);
-        currentStage.show();
+        SceneSwitcher.switchScene(actionEvent, "RestorationVerification.fxml");
     }
 
-    @javafx.fxml.FXML
+    @FXML
     public void regionalHotspotAnalysisButtonOnAction(ActionEvent actionEvent) throws IOException {
-        FXMLLoader anFxmlLoader = new FXMLLoader(HelloApplication.class.getResource("RegionalHotspotAnalysis.fxml"));
-        Scene nextScene = new Scene(anFxmlLoader.load());
-        Stage currentStage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
-        currentStage.setScene(nextScene);
-        currentStage.show();
+        SceneSwitcher.switchScene(actionEvent, "RegionalHotspotAnalysis.fxml");
     }
 
-    @javafx.fxml.FXML
+    @FXML
     public void postIncidentReviewsButtonOnAction(ActionEvent actionEvent) throws IOException {
-        FXMLLoader anFxmlLoader = new FXMLLoader(HelloApplication.class.getResource("PostIncidentReview.fxml"));
-        Scene nextScene = new Scene(anFxmlLoader.load());
-        Stage currentStage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
-        currentStage.setScene(nextScene);
-        currentStage.show();
+        SceneSwitcher.switchScene(actionEvent, "PostIncidentReview.fxml");
     }
-
 }
