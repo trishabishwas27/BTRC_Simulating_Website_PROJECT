@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane prefHeight="538.0" prefWidth="700.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.main.btrc_simulating_website_project.ReopenClosedCaseController">
+   <children>
+      <Label layoutX="207.0" layoutY="21.0" text="User-5 Goal-8: Reopen Closed Complaint Case" />
+      <Label layoutX="20.0" layoutY="54.0" text="Ticket ID:" />
+      <TextField fx:id="ticketIdTextField" layoutX="180.0" layoutY="50.0" prefWidth="150.0" />
+      <Label layoutX="350.0" layoutY="54.0" text="Citizen Name:" />
+      <TextField fx:id="citizenNameTextField" layoutX="510.0" layoutY="50.0" prefWidth="150.0" />
+      <Label layoutX="20.0" layoutY="90.0" text="Closure Date:" />
+      <DatePicker fx:id="closureDateDatePicker" layoutX="180.0" layoutY="86.0" prefWidth="150.0" />
+      <Button layoutX="519.0" layoutY="108.0" mnemonicParsing="false" onAction="#searchButtonOnAction" prefHeight="25.0" prefWidth="110.0" text="Search" />
+      <Label layoutX="27.0" layoutY="141.0" text="Closed Cases:" />
+      <TableView fx:id="closedCasesTableView" layoutX="20.0" layoutY="167.0" prefHeight="135.0" prefWidth="640.0">
+        <columns>
+          <TableColumn fx:id="ticketIdTableColumn" prefWidth="128.0" text="Ticket ID" />
+          <TableColumn fx:id="citizenNameTableColumn" prefWidth="128.0" text="Citizen Name" />
+          <TableColumn fx:id="closureDateTableColumn" prefWidth="128.0" text="Closure Date" />
+          <TableColumn fx:id="previousDeterminationTableColumn" prefWidth="128.0" text="Previous Determination" />
+          <TableColumn fx:id="closingRemarksTableColumn" prefWidth="128.0" text="Closing Remarks" />
+        </columns>
+      </TableView>
+      <Button layoutX="20.0" layoutY="317.0" mnemonicParsing="false" onAction="#reopenCaseButtonOnAction" prefHeight="25.0" prefWidth="112.0" text="Reopen Case" />
+      <Label layoutX="20.0" layoutY="386.0" text="Reopen Reason:" />
+      <ComboBox fx:id="reopenReasonComboBox" layoutX="180.0" layoutY="382.0" prefWidth="150.0" />
+      <Label layoutX="350.0" layoutY="386.0" text="Appeal Documents:" />
+      <TextField fx:id="appealDocumentsTextField" layoutX="510.0" layoutY="382.0" prefWidth="150.0" />
+      <Label layoutX="20.0" layoutY="422.0" text="Justification Notes:" />
+      <TextArea fx:id="justificationNotesTextArea" layoutX="180.0" layoutY="418.0" prefHeight="50.0" prefWidth="480.0" />
+      <Button layoutX="20.0" layoutY="483.0" mnemonicParsing="false" onAction="#confirmReopenButtonOnAction" prefHeight="25.0" prefWidth="136.0" text="Confirm Reopen" />
+      <Button layoutX="171.0" layoutY="483.0" mnemonicParsing="false" onAction="#backToDashboardButtonOnAction" prefHeight="25.0" prefWidth="160.0" text="Back to Dashboard" />
+   </children>
+</AnchorPane>

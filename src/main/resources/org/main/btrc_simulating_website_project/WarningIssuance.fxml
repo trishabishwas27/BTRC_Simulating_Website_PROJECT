@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane prefHeight="567.0" prefWidth="700.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.main.btrc_simulating_website_project.WarningIssuanceController">
+   <children>
+      <Label layoutX="243.0" layoutY="27.0" text="User-5 Goal-3: Warning Record Issuance" />
+      <Label layoutX="22.0" layoutY="54.0" text="Cases Flagged for Warning:" />
+      <TableView fx:id="casesFlaggedForWarningTableView" layoutX="19.0" layoutY="83.0" prefHeight="142.0" prefWidth="640.0">
+        <columns>
+          <TableColumn fx:id="ticketIdTableColumn" prefWidth="160.0" text="Ticket ID" />
+          <TableColumn fx:id="operatorTableColumn" prefWidth="160.0" text="Operator" />
+          <TableColumn fx:id="violationCategoryTableColumn" prefWidth="160.0" text="Violation Category" />
+          <TableColumn fx:id="statusTableColumn" prefWidth="160.0" text="Status" />
+        </columns>
+      </TableView>
+      <Button layoutX="464.0" layoutY="235.0" mnemonicParsing="false" onAction="#draftWarningRecordButtonOnAction" prefHeight="25.0" prefWidth="184.0" text="Draft Warning Record" />
+      <Label fx:id="ticketIdLabel" layoutX="20.0" layoutY="269.0" prefHeight="17.0" prefWidth="310.0" text="Ticket ID:" />
+      <Label fx:id="operatorNameLabel" layoutX="350.0" layoutY="269.0" prefHeight="17.0" prefWidth="310.0" text="Operator Name:" />
+      <Label fx:id="violationCategoryLabel" layoutX="20.0" layoutY="305.0" prefHeight="17.0" prefWidth="310.0" text="Violation Category:" />
+      <Label fx:id="investigationSummaryLabel" layoutX="350.0" layoutY="305.0" prefHeight="17.0" prefWidth="310.0" text="Investigation Summary:" />
+      <Label layoutX="20.0" layoutY="354.0" text="Regulation Clause:" />
+      <ComboBox fx:id="regulationClauseComboBox" layoutX="180.0" layoutY="359.0" prefWidth="150.0" />
+      <Label layoutX="358.0" layoutY="363.0" text="Warning Severity:" />
+      <ComboBox fx:id="warningSeverityComboBox" layoutX="505.0" layoutY="359.0" prefWidth="150.0" />
+      <Label layoutX="19.0" layoutY="399.0" text="Compliance Deadline:" />
+      <DatePicker fx:id="complianceDeadlineDatePicker" layoutX="180.0" layoutY="404.0" prefWidth="150.0" />
+      <Label layoutX="24.0" layoutY="458.0" text="Corrective Directive:" />
+      <TextArea fx:id="correctiveDirectiveTextArea" layoutX="180.0" layoutY="442.0" prefHeight="50.0" prefWidth="480.0" />
+      <Button layoutX="22.0" layoutY="506.0" mnemonicParsing="false" onAction="#cancelButtonOnAction" prefHeight="25.0" prefWidth="110.0" text="Cancel" />
+      <Button layoutX="204.0" layoutY="519.0" mnemonicParsing="false" onAction="#issueOfficialWarningButtonOnAction" prefHeight="25.0" prefWidth="200.0" text="Issue Official Warning" />
+      <Button layoutX="476.0" layoutY="519.0" mnemonicParsing="false" onAction="#backToDashboardButtonOnAction" prefHeight="25.0" prefWidth="160.0" text="Back to Dashboard" />
+   </children>
+</AnchorPane>
