@@ -36,7 +36,6 @@ public class RecordExpenseController
         officerId = id;
     }
 
-    // clears every red message on this screen
     private void clearMessages(){
         categoryErrorLabel.setText("");
         amountErrorLabel.setText("");
