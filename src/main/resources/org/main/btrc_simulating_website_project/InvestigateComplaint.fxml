@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane prefHeight="541.0" prefWidth="700.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.main.btrc_simulating_website_project.InvestigateComplaintController">
+   <children>
+      <Label layoutX="191.0" layoutY="26.0" text="User-5 Goal-1: Investigate and Determine Complaint" />
+      <Label fx:id="ticketIdLabel" layoutX="20.0" layoutY="54.0" prefHeight="17.0" prefWidth="310.0" text="Ticket ID:" />
+      <Label fx:id="citizenNameLabel" layoutX="350.0" layoutY="54.0" prefHeight="17.0" prefWidth="310.0" text="Citizen Name:" />
+      <Label fx:id="operatorLabel" layoutX="20.0" layoutY="90.0" prefHeight="17.0" prefWidth="310.0" text="Operator:" />
+      <Label fx:id="categoryLabel" layoutX="350.0" layoutY="90.0" prefHeight="17.0" prefWidth="310.0" text="Category:" />
+      <Label layoutX="20.0" layoutY="146.0" text="Findings:" />
+      <TextArea fx:id="findingsTextArea" layoutX="180.0" layoutY="142.0" prefHeight="50.0" prefWidth="480.0" />
+      <Label layoutX="20.0" layoutY="211.0" text="Evidence Reviewed:" />
+      <CheckBox fx:id="callLogsCheckBox" layoutX="180.0" layoutY="211.0" mnemonicParsing="false" text="Call Logs" />
+      <CheckBox fx:id="billsCheckBox" layoutX="350.0" layoutY="239.0" mnemonicParsing="false" prefHeight="18.0" prefWidth="43.0" text="Bills" />
+      <CheckBox fx:id="networkDataCheckBox" layoutX="350.0" layoutY="211.0" mnemonicParsing="false" text="Network Data" />
+      <CheckBox fx:id="operatorRecordsCheckBox" layoutX="490.0" layoutY="211.0" mnemonicParsing="false" text="Operator Records" />
+      <CheckBox fx:id="citizenAttachmentsCheckBox" layoutX="180.0" layoutY="239.0" mnemonicParsing="false" text="Citizen Attachments" />
+      <Label layoutX="14.0" layoutY="314.0" text="Determination:" />
+      <ComboBox fx:id="determinationComboBox" layoutX="169.0" layoutY="310.0" prefWidth="150.0" />
+      <Label layoutX="360.0" layoutY="314.0" text="Recommended Action:" />
+      <ComboBox fx:id="recommendedActionComboBox" layoutX="501.0" layoutY="310.0" prefWidth="150.0" />
+      <Label layoutX="19.0" layoutY="355.0" text="Attachments:" />
+      <TextField fx:id="attachmentsTextField" layoutX="175.0" layoutY="351.0" prefWidth="150.0" />
+      <Button layoutX="15.0" layoutY="395.0" mnemonicParsing="false" onAction="#viewNetworkOutageDataButtonOnAction" prefHeight="25.0" prefWidth="216.0" text="View Network Outage Data" />
+      <Button layoutX="255.0" layoutY="395.0" mnemonicParsing="false" onAction="#saveDraftButtonOnAction" prefHeight="25.0" prefWidth="110.0" text="Save Draft" />
+      <Button layoutX="379.0" layoutY="395.0" mnemonicParsing="false" onAction="#cancelButtonOnAction" prefHeight="25.0" prefWidth="110.0" text="Cancel" />
+      <Button layoutX="505.0" layoutY="395.0" mnemonicParsing="false" onAction="#submitFindingsButtonOnAction" prefHeight="25.0" prefWidth="144.0" text="Submit Findings" />
+      <Button layoutX="19.0" layoutY="468.0" mnemonicParsing="false" onAction="#backToDashboardButtonOnAction" prefHeight="25.0" prefWidth="160.0" text="Back to Dashboard" />
+   </children>
+</AnchorPane>

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane prefHeight="774.0" prefWidth="700.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.main.btrc_simulating_website_project.OutageHandlingController">
+   <children>
+      <Label layoutX="278.0" layoutY="14.0" text="User-6 Goal-1: Service Disruption &amp; Outage Handling" />
+      <Label layoutX="74.0" layoutY="51.0" text="Outage Table:" />
+      <TableView fx:id="outageTableTableView" layoutX="20.0" layoutY="75.0" prefHeight="110.0" prefWidth="640.0">
+        <columns>
+          <TableColumn fx:id="outageIdTableColumn" prefWidth="71.0" text="Outage ID" />
+          <TableColumn fx:id="operatorTableColumn" prefWidth="71.0" text="Operator" />
+          <TableColumn fx:id="areaTableColumn" prefWidth="71.0" text="Area" />
+          <TableColumn fx:id="technologyTableColumn" prefWidth="71.0" text="Technology" />
+          <TableColumn fx:id="startTimeTableColumn" prefWidth="71.0" text="Start Time" />
+          <TableColumn fx:id="statusTableColumn" prefWidth="71.0" text="Status" />
+          <TableColumn fx:id="durationTableColumn" prefWidth="71.0" text="Duration" />
+          <TableColumn fx:id="usersAffectedTableColumn" prefWidth="71.0" text="Users Affected" />
+          <TableColumn fx:id="severityTableColumn" prefWidth="71.0" text="Severity" />
+        </columns>
+      </TableView>
+      <Button layoutX="20.0" layoutY="200.0" mnemonicParsing="false" onAction="#logOutageButtonOnAction" prefHeight="25.0" prefWidth="110.0" text="Log Outage" />
+      <Button layoutX="145.0" layoutY="200.0" mnemonicParsing="false" onAction="#RestoreOutageButtonOnAction" prefHeight="25.0" prefWidth="208.0" text=" Restore Outage" />
+      <Label layoutX="21.0" layoutY="247.0" text="Source:" />
+      <ComboBox fx:id="sourceComboBox" layoutX="173.0" layoutY="243.0" prefWidth="150.0" />
+      <Label layoutX="352.0" layoutY="247.0" text="Operator:" />
+      <ComboBox fx:id="operatorComboBox" layoutX="510.0" layoutY="243.0" prefWidth="150.0" />
+      <Label layoutX="18.0" layoutY="282.0" text="Division:" />
+      <ComboBox fx:id="divisionComboBox" layoutX="174.0" layoutY="287.0" prefWidth="150.0" />
+      <Label layoutX="358.0" layoutY="282.0" text="District:" />
+      <ComboBox fx:id="districtComboBox" layoutX="510.0" layoutY="278.0" prefWidth="150.0" />
+      <Label layoutX="20.0" layoutY="328.0" text="Upazila:" />
+      <ComboBox fx:id="upazilaComboBox" layoutX="173.0" layoutY="328.0" prefWidth="150.0" />
+      <Label layoutX="360.0" layoutY="319.0" text="Cause Category:" />
+      <ComboBox fx:id="causeCategoryComboBox" layoutX="510.0" layoutY="315.0" prefWidth="150.0" />
+      <Label layoutX="16.0" layoutY="368.0" text="Technology:" />
+      <CheckBox fx:id="twoGCheckBox" layoutX="173.0" layoutY="368.0" mnemonicParsing="false" text="2G" />
+      <CheckBox fx:id="threeGCheckBox" layoutX="230.0" layoutY="368.0" mnemonicParsing="false" text="3G" />
+      <CheckBox fx:id="fourGCheckBox" layoutX="284.0" layoutY="368.0" mnemonicParsing="false" text="4G" />
+      <CheckBox fx:id="fiveGCheckBox" layoutX="341.0" layoutY="368.0" mnemonicParsing="false" text="5G" />
+      <CheckBox fx:id="broadbandCheckBox" layoutX="392.0" layoutY="368.0" mnemonicParsing="false" text="Broadband" />
+      <Label layoutX="20.0" layoutY="413.0" text="Start Date:" />
+      <DatePicker fx:id="startDateDatePicker" layoutX="180.0" layoutY="409.0" prefWidth="150.0" />
+      <Label layoutX="350.0" layoutY="413.0" text="Start Time:" />
+      <TextField fx:id="startTimeTextField" layoutX="510.0" layoutY="409.0" prefWidth="150.0" />
+      <Label layoutX="20.0" layoutY="449.0" text="Estimated Users Affected:" />
+      <TextField fx:id="estimatedUsersAffectedTextField" layoutX="180.0" layoutY="445.0" prefWidth="150.0" />
+      <Label layoutX="350.0" layoutY="449.0" text="Severity:" />
+      <ComboBox fx:id="severityComboBox" layoutX="510.0" layoutY="445.0" prefWidth="150.0" />
+      <Label layoutX="20.0" layoutY="485.0" text="Description:" />
+      <TextArea fx:id="descriptionTextArea" layoutX="180.0" layoutY="481.0" prefHeight="50.0" prefWidth="480.0" />
+      <Button layoutX="9.0" layoutY="565.0" mnemonicParsing="false" onAction="#loadRelatedCitizenComplaintsButtonOnAction" prefHeight="25.0" prefWidth="272.0" text="Load Related Citizen Complaints" />
+      <Button layoutX="351.0" layoutY="565.0" mnemonicParsing="false" onAction="#cancelButtonOnAction" prefHeight="25.0" prefWidth="110.0" text="Cancel" />
+      <Button layoutX="548.0" layoutY="565.0" mnemonicParsing="false" onAction="#saveOutageButtonOnAction" prefHeight="25.0" prefWidth="112.0" text="Save Outage" />
+      <Label fx:id="currentStatusLabel" layoutX="20.0" layoutY="615.0" prefHeight="17.0" prefWidth="310.0" text="Current Status:" />
+      <Label layoutX="350.0" layoutY="615.0" text="New Status:" />
+      <ComboBox fx:id="newStatusComboBox" layoutX="510.0" layoutY="611.0" prefWidth="150.0" />
+      <Label layoutX="20.0" layoutY="651.0" text="Restoration Date:" />
+      <DatePicker fx:id="restorationDateDatePicker" layoutX="180.0" layoutY="647.0" prefWidth="150.0" />
+      <Label layoutX="350.0" layoutY="651.0" text="Restoration Time:" />
+      <TextField fx:id="restorationTimeTextField" layoutX="510.0" layoutY="647.0" prefWidth="150.0" />
+      <Label layoutX="20.0" layoutY="687.0" text="Root Cause:" />
+      <TextField fx:id="rootCauseTextField" layoutX="180.0" layoutY="683.0" prefWidth="150.0" />
+      <Label layoutX="350.0" layoutY="687.0" text="Final Users Affected:" />
+      <TextField fx:id="finalUsersAffectedTextField" layoutX="510.0" layoutY="683.0" prefWidth="150.0" />
+      <Button layoutX="20.0" layoutY="719.0" mnemonicParsing="false" onAction="#saveUpdateButtonOnAction" prefHeight="25.0" prefWidth="112.0" text="Save Update" />
+      <Button layoutX="147.0" layoutY="719.0" mnemonicParsing="false" onAction="#backToDashboardButtonOnAction" prefHeight="25.0" prefWidth="160.0" text="Back to Dashboard" />
+   </children>
+</AnchorPane>

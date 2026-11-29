@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane prefHeight="633.0" prefWidth="700.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.main.btrc_simulating_website_project.RepeatOffenderFlaggingController">
+   <children>
+      <Label layoutX="198.0" layoutY="22.0" text="User-5 Goal-6: Repeat-Offender Flagging" />
+      <Label layoutX="20.0" layoutY="50.0" text="Repeat-Offender Monitoring:" />
+      <TableView fx:id="repeatOffenderMonitoringTableView" layoutX="20.0" layoutY="87.0" prefHeight="133.0" prefWidth="640.0">
+        <columns>
+          <TableColumn fx:id="operatorTableColumn" prefWidth="213.0" text="Operator" />
+          <TableColumn fx:id="offenseCountTableColumn" prefWidth="213.0" text="Offense Count" />
+          <TableColumn fx:id="thresholdStatusTableColumn" prefWidth="213.0" text="Threshold Status" />
+        </columns>
+      </TableView>
+      <Button layoutX="446.0" layoutY="232.0" mnemonicParsing="false" onAction="#inspectOffenseHistoryButtonOnAction" prefHeight="25.0" prefWidth="208.0" text="Inspect Offense History" />
+      <Label layoutX="20.0" layoutY="245.0" text="Offense History:" />
+      <TableView fx:id="offenseHistoryTableView" layoutX="20.0" layoutY="288.0" prefHeight="134.0" prefWidth="640.0">
+        <columns>
+          <TableColumn fx:id="ticketIdTableColumn" prefWidth="213.0" text="Ticket ID" />
+          <TableColumn fx:id="warningIdTableColumn" prefWidth="213.0" text="Warning ID" />
+          <TableColumn fx:id="serviceCategoryTableColumn" prefWidth="213.0" text="Service Category" />
+        </columns>
+      </TableView>
+      <Button layoutX="409.0" layoutY="451.0" mnemonicParsing="false" onAction="#flagAsRepeatOffenderButtonOnAction" prefHeight="25.0" prefWidth="208.0" text="Flag as Repeat Offender" />
+      <Label layoutX="20.0" layoutY="464.0" text="Enforcement Action:" />
+      <ComboBox fx:id="enforcementActionComboBox" layoutX="180.0" layoutY="460.0" prefWidth="150.0" />
+      <Label layoutX="20.0" layoutY="500.0" text="Escalation Justification:" />
+      <TextArea fx:id="escalationJustificationTextArea" layoutX="180.0" layoutY="496.0" prefHeight="50.0" prefWidth="480.0" />
+      <Button layoutX="20.0" layoutY="561.0" mnemonicParsing="false" onAction="#submitFlagButtonOnAction" prefHeight="25.0" prefWidth="112.0" text="Submit Flag" />
+      <Button layoutX="494.0" layoutY="561.0" mnemonicParsing="false" onAction="#backToDashboardButtonOnAction" prefHeight="25.0" prefWidth="160.0" text="Back to Dashboard" />
+   </children>
+</AnchorPane>
