@@ -40,7 +40,6 @@ public class ViewInvoicesController
         officerId = id;
     }
 
-    // clears every red message on this screen
     private void clearMessages(){
         messageLabel.setText("");
     }
