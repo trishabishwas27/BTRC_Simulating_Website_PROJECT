@@ -40,7 +40,6 @@ public class FinancialReportController
         officerId = id;
     }
 
-    // clears every red message on this screen
     private void clearMessages(){
         reportMonthErrorLabel.setText("");
         messageLabel.setText("");
