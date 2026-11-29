@@ -59,7 +59,6 @@ public class LogComplaintController
         loggedByLabel.setText("Logged By (Agent ID): " + id);
     }
 
-    // clears every red message on this screen
     private void clearMessages(){
         contactNumberErrorLabel.setText("");
         callerNameErrorLabel.setText("");
