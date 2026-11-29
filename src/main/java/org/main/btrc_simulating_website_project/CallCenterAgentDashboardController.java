@@ -27,7 +27,6 @@ public class CallCenterAgentDashboardController
     public void initialize() {
     }
 
-    // loads the next FXML on the SAME stage (window) and returns the loader so the caller can reach the next controller
     private FXMLLoader switchTo(ActionEvent actionEvent, String fxmlFile, String windowTitle) throws Exception {
         FXMLLoader myFxmlLoader = new FXMLLoader(HelloApplication.class.getResource(fxmlFile));
         Scene nextScene = new Scene(myFxmlLoader.load());
